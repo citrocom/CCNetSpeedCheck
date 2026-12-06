@@ -384,7 +384,8 @@ For all problems the **log** with the exact command lines helps. They can also b
   - `CCNetSpeedCheck_<version>.zip` – program (the measuring tools are not included)
   - `SHA256SUMS.txt`
 
-  Options: `/nozip`, `/nocompile`, `/notests`, `/sign="<command with %1>"`, `/out=<folder>`. Packing uses 7-Zip, otherwise Windows' `tar.exe`, otherwise PowerShell.
+  Options: `/nozip`, `/nocompile`, `/notests`, `/sign="<command with %1>"`, `/nosign`, `/out=<folder>`. Packing uses 7-Zip, otherwise Windows' `tar.exe`, otherwise PowerShell.
+  The EXE is signed **before** packing so that the ZIP and `SHA256SUMS.txt` contain the signed file. The signing command comes from `/sign=`, the environment variable `CCNSC_SIGN` or `_release.local.ini` (`[Release]` `Sign=<command with %1>`, not part of the repository). Without a command the script pauses so that the EXE can be signed manually; afterwards it checks that a signature is present.
 - **Syntax check:** `Au3Check.exe -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 CCNetSpeedCheck.au3`
 - **Self-test:** `AutoIt3.exe tests\CCNSC_Tests.au3` checks without a network:
   - parsing of iperf3 (TCP/UDP/errors) and DiskSpd (success/errors)

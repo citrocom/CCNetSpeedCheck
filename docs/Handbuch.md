@@ -384,7 +384,8 @@ Bei allen Problemen hilft das **Protokoll** mit den exakten Befehlszeilen. Diese
   - `CCNetSpeedCheck_<Version>.zip` – Programm (die Messwerkzeuge sind nicht enthalten)
   - `SHA256SUMS.txt`
 
-  Optionen: `/nozip`, `/nocompile`, `/notests`, `/sign="<Befehl mit %1>"`, `/out=<Ordner>`. Gepackt wird mit 7-Zip, sonst mit `tar.exe` von Windows, sonst mit PowerShell.
+  Optionen: `/nozip`, `/nocompile`, `/notests`, `/sign="<Befehl mit %1>"`, `/nosign`, `/out=<Ordner>`. Gepackt wird mit 7-Zip, sonst mit `tar.exe` von Windows, sonst mit PowerShell.
+  Die EXE wird **vor** dem Packen signiert, damit ZIP und `SHA256SUMS.txt` die signierte Datei enthalten. Der Signierbefehl kommt aus `/sign=`, der Umgebungsvariablen `CCNSC_SIGN` oder `_release.local.ini` (`[Release]` `Sign=<Befehl mit %1>`, nicht im Repository). Ohne Befehl hält das Skript an, damit die EXE von Hand signiert werden kann; danach prüft es, ob eine Signatur vorhanden ist.
 - **Syntaxprüfung:** `Au3Check.exe -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 CCNetSpeedCheck.au3`
 - **Selbsttest:** `AutoIt3.exe tests\CCNSC_Tests.au3` prüft ohne Netzwerk:
   - Auswertung von iperf3 (TCP/UDP/Fehler) und DiskSpd (Erfolg/Fehler)

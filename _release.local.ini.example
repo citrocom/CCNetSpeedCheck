@@ -1,0 +1,4 @@
+; Copy to _release.local.ini (not part of the repository) and adjust.
+; %1 is replaced by the quoted path of CCNetSpeedCheck.exe.
+[Release]
+Sign="C:\Program Files (x86)\AutoIt3\AutoIt3.exe" "C:\Tools\SignFile.au3" %1

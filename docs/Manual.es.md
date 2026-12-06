@@ -384,7 +384,8 @@ Para cualquier problema ayuda el **registro** con las líneas de comandos exacta
   - `CCNetSpeedCheck_<versión>.zip` – programa (las herramientas de medición no se incluyen)
   - `SHA256SUMS.txt`
 
-  Opciones: `/nozip`, `/nocompile`, `/notests`, `/sign="<comando con %1>"`, `/out=<carpeta>`. Para empaquetar se usa 7-Zip, si no `tar.exe` de Windows, si no PowerShell.
+  Opciones: `/nozip`, `/nocompile`, `/notests`, `/sign="<comando con %1>"`, `/nosign`, `/out=<carpeta>`. Para empaquetar se usa 7-Zip, si no `tar.exe` de Windows, si no PowerShell.
+  El EXE se firma **antes** de empaquetar, para que el ZIP y `SHA256SUMS.txt` contengan el archivo firmado. El comando de firma procede de `/sign=`, de la variable de entorno `CCNSC_SIGN` o de `_release.local.ini` (`[Release]` `Sign=<comando con %1>`, fuera del repositorio). Sin comando, el script se detiene para poder firmar el EXE a mano; después comprueba que exista una firma.
 - **Comprobación de sintaxis:** `Au3Check.exe -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 CCNetSpeedCheck.au3`
 - **Autoprueba:** `AutoIt3.exe tests\CCNSC_Tests.au3` comprueba sin red:
   - análisis de iperf3 (TCP/UDP/errores) y DiskSpd (éxito/errores)

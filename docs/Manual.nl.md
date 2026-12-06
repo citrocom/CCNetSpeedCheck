@@ -384,7 +384,8 @@ Bij alle problemen helpt het **logboek** met de exacte opdrachtregels. Die kunne
   - `CCNetSpeedCheck_<versie>.zip` – programma (de meettools zijn niet inbegrepen)
   - `SHA256SUMS.txt`
 
-  Opties: `/nozip`, `/nocompile`, `/notests`, `/sign="<opdracht met %1>"`, `/out=<map>`. Voor het inpakken wordt 7-Zip gebruikt, anders `tar.exe` van Windows, anders PowerShell.
+  Opties: `/nozip`, `/nocompile`, `/notests`, `/sign="<opdracht met %1>"`, `/nosign`, `/out=<map>`. Voor het inpakken wordt 7-Zip gebruikt, anders `tar.exe` van Windows, anders PowerShell.
+  De EXE wordt **vóór** het inpakken ondertekend, zodat de ZIP en `SHA256SUMS.txt` het ondertekende bestand bevatten. De ondertekeningsopdracht komt uit `/sign=`, de omgevingsvariabele `CCNSC_SIGN` of `_release.local.ini` (`[Release]` `Sign=<opdracht met %1>`, niet in de repository). Zonder opdracht pauzeert het script, zodat de EXE handmatig kan worden ondertekend; daarna controleert het of er een handtekening aanwezig is.
 - **Syntaxcontrole:** `Au3Check.exe -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 CCNetSpeedCheck.au3`
 - **Zelftest:** `AutoIt3.exe tests\CCNSC_Tests.au3` controleert zonder netwerk:
   - verwerking van iperf3 (TCP/UDP/fouten) en DiskSpd (succes/fouten)

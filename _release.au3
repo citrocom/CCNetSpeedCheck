@@ -14,7 +14,12 @@
 ;   2. Au3Check and tests (tests\CCNSC_Tests.au3)
 ;   3. compile – preferably with AutoIt3Wrapper (icon + version resources from the directives),
 ;      otherwise with Aut2exe (then without version resources, a warning is shown)
-;   4. optionally sign (/sign="command %1")
+;   4. sign the EXE BEFORE packing, so that the ZIP and SHA256SUMS.txt contain the signed file:
+;        - signing command from /sign=..., else from the environment variable CCNSC_SIGN,
+;          else from _release.local.ini ([Release] Sign=...; not part of the repository)
+;        - without a command the script pauses: sign the EXE manually, then click OK
+;          (/nosign skips signing, e.g. for test builds)
+;        - afterwards the script checks that the EXE carries an Authenticode signature
 ;   5. assemble the files
 ;   6. pack the ZIP archive (7-Zip, else tar.exe of Windows, else PowerShell) and write checksums
 ;
@@ -23,12 +28,14 @@
 ;   /nocompile      use an existing CCNetSpeedCheck.exe
 ;   /notests        skip Au3Check and tests
 ;   /sign="<command with %1>"   signing command, %1 = path of the EXE, e.g. /sign="AutoIt3.exe C:\Tools\SignFile.au3 %1"
+;   /nosign         do not sign and do not pause (test builds; a warning is shown)
 ;   /out=<folder>   target folder instead of release\
 ;
 ; Exit codes: 0 = OK, 1 = error, 2 = warnings (packages created, but please check the output)
 ; The console output of this developer script is German.
 
 #include <FileConstants.au3>
+#include <MsgBoxConstants.au3>
 #include <Crypt.au3>
 #include <File.au3>
 #include <Array.au3>
@@ -42,7 +49,7 @@ Global Const $APP = "CCNetSpeedCheck"
 Global Const $SRC = @ScriptDir & "\" & $APP & ".au3"
 Global $g_iWarn = 0
 Global $g_bZip = True, $g_bCompile = True, $g_bTests = True
-Global $g_sSign = "", $g_sOutRoot = @ScriptDir & "\release"
+Global $g_sSign = "", $g_bNoSign = False, $g_sOutRoot = @ScriptDir & "\release"
 
 _ParseArgs()
 
@@ -106,11 +113,30 @@ Else
 EndIf
 
 ; --- 4. sign ------------------------------------------------------------------------------------
-If $g_sSign <> "" Then
-    _Head("4. Signieren")
-    Global $iSig = RunWait(StringReplace($g_sSign, "%1", '"' & $g_sExe & '"'), @ScriptDir)
-    If $iSig <> 0 Then _Fail("Signierbefehl endete mit Code " & $iSig)
-    _Out("   signiert.")
+_Head("4. Signieren")
+If $g_bNoSign Then
+    _Warn("/nosign – die EXE wird nicht signiert (nur für Testpakete).")
+ElseIf _IsSigned($g_sExe) Then
+    _Out("   EXE ist bereits signiert (z. B. durch #AutoIt3Wrapper_Run_After).")
+Else
+    If $g_sSign = "" Then $g_sSign = EnvGet("CCNSC_SIGN")
+    If $g_sSign = "" Then $g_sSign = IniRead(@ScriptDir & "\_release.local.ini", "Release", "Sign", "")
+    If $g_sSign <> "" Then
+        _Out("   " & StringReplace($g_sSign, "%1", '"' & $g_sExe & '"'))
+        Global $iSig = RunWait(StringReplace($g_sSign, "%1", '"' & $g_sExe & '"'), @ScriptDir)
+        If $iSig <> 0 Then _Fail("Signierbefehl endete mit Code " & $iSig)
+    ElseIf Not _IsSigned($g_sExe) Then
+        ; no command configured: pause so that the EXE can be signed manually before it is packed
+        Global $iAns = MsgBox(BitOR($MB_OKCANCEL, $MB_ICONINFORMATION, $MB_TOPMOST), $APP & " – Release", _
+                "Bitte jetzt die EXE signieren:" & @CRLF & @CRLF & $g_sExe & @CRLF & @CRLF & _
+                "Danach auf OK klicken – erst dann werden ZIP und Prüfsummen erstellt." & @CRLF & _
+                "Abbrechen = Release abbrechen." & @CRLF & @CRLF & _
+                "(Automatisch: /sign=""<Befehl mit %1>"", Umgebungsvariable CCNSC_SIGN oder" & @CRLF & _
+                "_release.local.ini mit [Release] Sign=<Befehl mit %1>)")
+        If $iAns <> $IDOK Then _Fail("Abgebrochen – EXE nicht signiert.")
+    EndIf
+    If Not _IsSigned($g_sExe) Then _Fail("Die EXE trägt keine Authenticode-Signatur: " & $g_sExe & @CRLF & "   (Testpaket ohne Signatur: /nosign)")
+    _Out("   signiert: " & $g_sExe)
 EndIf
 
 ; --- 5. assemble -------------------------------------------------------------------------------
@@ -244,6 +270,8 @@ Func _ParseArgs()
                 $g_bTests = False
             Case "sign"
                 $g_sSign = $sVal
+            Case "nosign"
+                $g_bNoSign = True
             Case "out"
                 $g_sOutRoot = StringRegExpReplace($sVal, '\\+$', '')
             Case Else
@@ -348,6 +376,28 @@ Func _Head($s)
     _Out("")
     _Out("== " & $s)
 EndFunc   ;==>_Head
+
+; True if the PE file contains an Authenticode signature (security directory of the optional header).
+; Only checks the presence – Windows verifies validity when the file is used.
+Func _IsSigned($sFile)
+    Local $h = FileOpen($sFile, $FO_BINARY)
+    If $h = -1 Then Return False
+    Local $bHead = FileRead($h, 4096)
+    FileClose($h)
+    If BinaryLen($bHead) < 512 Then Return False
+    Local $tBuf = DllStructCreate("byte[" & BinaryLen($bHead) & "]")
+    DllStructSetData($tBuf, 1, $bHead)
+    Local $pBase = DllStructGetPtr($tBuf)
+    Local $iPE = DllStructGetData(DllStructCreate("dword", $pBase + 0x3C), 1)
+    If $iPE <= 0 Or $iPE + 24 + 144 > BinaryLen($bHead) Then Return False
+    If DllStructGetData(DllStructCreate("dword", $pBase + $iPE), 1) <> 0x4550 Then Return False ; "PE\0\0"
+    Local $iOpt = $iPE + 24
+    Local $iMagic = DllStructGetData(DllStructCreate("word", $pBase + $iOpt), 1)
+    Local $iDirs = ($iMagic = 0x20B) ? $iOpt + 112 : $iOpt + 96 ; PE32+ : PE32
+    ; data directory 4 = certificate table: [virtual address, size]
+    Local $tSec = DllStructCreate("dword Addr;dword Size", $pBase + $iDirs + 4 * 8)
+    Return DllStructGetData($tSec, "Size") > 0
+EndFunc   ;==>_IsSigned
 
 Func _Out($s)
     ConsoleWrite($s & @CRLF)

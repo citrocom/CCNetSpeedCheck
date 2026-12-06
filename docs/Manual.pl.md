@@ -384,7 +384,8 @@ Przy wszystkich problemach pomaga **dziennik** z dokładnymi wierszami poleceń.
   - `CCNetSpeedCheck_<wersja>.zip` – program (narzędzia pomiarowe nie są dołączone)
   - `SHA256SUMS.txt`
 
-  Opcje: `/nozip`, `/nocompile`, `/notests`, `/sign="<polecenie z %1>"`, `/out=<folder>`. Do pakowania używany jest 7-Zip, w przeciwnym razie `tar.exe` z Windows, a w ostateczności PowerShell.
+  Opcje: `/nozip`, `/nocompile`, `/notests`, `/sign="<polecenie z %1>"`, `/nosign`, `/out=<folder>`. Do pakowania używany jest 7-Zip, w przeciwnym razie `tar.exe` z Windows, a w ostateczności PowerShell.
+  Plik EXE jest podpisywany **przed** pakowaniem, aby ZIP i `SHA256SUMS.txt` zawierały podpisany plik. Polecenie podpisu pochodzi z `/sign=`, zmiennej środowiskowej `CCNSC_SIGN` lub `_release.local.ini` (`[Release]` `Sign=<polecenie z %1>`, poza repozytorium). Bez polecenia skrypt zatrzymuje się, aby można było podpisać EXE ręcznie; potem sprawdza, czy podpis jest obecny.
 - **Sprawdzenie składni:** `Au3Check.exe -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 CCNetSpeedCheck.au3`
 - **Autotest:** `AutoIt3.exe tests\CCNSC_Tests.au3` sprawdza bez sieci:
   - analizę wyników iperf3 (TCP/UDP/błędy) i DiskSpd (sukces/błędy)

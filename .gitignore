@@ -19,5 +19,6 @@ tests/tools/
 # AutoIt3Wrapper
 BackUp/
 *.au3.tbl
-# Release-Ausgabe
+# Release-Ausgabe und lokale Release-Einstellungen (z. B. Signierbefehl)
 /release/
+_release.local.ini
