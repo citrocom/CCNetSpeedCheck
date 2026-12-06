@@ -278,7 +278,13 @@ Global $sSrvT = ""
 _Check("Freigabe aus UNC", _Net_ShareRel("\\wnas\swap\x", $sSrvT) & "|" & $sSrvT, "swap\x|wnas")
 _Check("Freigabe relativ", _Net_ShareRel("\swap\", $sSrvT) & "|" & $sSrvT, "swap|")
 _Check("Durchlauf IPv4-Adresse", _Runner_BuildPasses("10.1.2.3", "both") And UBound($g_aPass) = 1 And $g_aPass[0][1] = "10.1.2.3", True)
-_Check("Durchlauf IPv6 fehlt", _Runner_BuildPasses("localhost", "6"), False)
+; IPv6 for localhost depends on the system (Windows: ::1, Wine/containers often without IPv6)
+Global $aLoc = _Net_ResolveAll("localhost")
+If $aLoc[1] = "" Then
+    _Check("Durchlauf IPv6 fehlt", _Runner_BuildPasses("localhost", "6"), False)
+Else
+    _Check("Durchlauf IPv6 localhost", _Runner_BuildPasses("localhost", "6") And $g_aPass[0][1] = $aLoc[1] And $g_aPass[0][0] = "IPv6", True)
+EndIf
 _Check("Durchlauf IPv4 localhost", _Runner_BuildPasses("localhost", "4") And $g_aPass[0][1] = "127.0.0.1" And $g_aPass[0][0] = "IPv4", True)
 _Check("Durchlauf automatisch", _Runner_BuildPasses("localhost", "auto") And $g_aPass[0][1] = "localhost" And $g_aPass[0][2] = "", True)
 _Check("Dauer 2 Durchläufe", _Runner_Estimate(True, False, False, 2), 2 * _Runner_Estimate(True, False, False, 1))
@@ -314,7 +320,8 @@ $hF = FileOpen($g_sOutDir & "\summary_en.txt", $FO_OVERWRITE + $FO_UTF8)
 FileWrite($hF, _Report_SummaryText("1.0.0-test"))
 FileClose($hF)
 _Check("Unbekannter Schlüssel -> Schlüssel", _T("gibt.es.nicht"), "gibt.es.nicht")
-_Check("Unbekannte Sprache -> en", (_Lang_Init("xx") = 0) And _Lang_Code() = "en", True)
+; unknown code -> language of Windows (as with "auto"; English if Windows has no translation)
+_Check("Unbekannte Sprache -> Windows-Sprache", _Lang_Init("xx"), _Lang_Detect())
 _Lang_Init("de")
 _Check("DE zurück", _FmtRate(2500), "2,5 Gbit/s")
 
