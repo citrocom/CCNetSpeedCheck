@@ -1,0 +1,104 @@
+; CCNetSpeedCheck – Beispiel-Einstellungsdatei mit allen Schlüsseln und Standardwerten
+; Für portablen Betrieb als 'CCNetSpeedCheck.ini' neben das Programm kopieren.
+; Werte 1/0 = an/aus.
+
+[General]
+; Sprache der Oberfläche: auto (Windows-Anzeigesprache) | de | en | <code einer lang\*.lng>
+Language=auto
+; quick | standard | thorough | custom
+Profile=standard
+; interne Version des INI-Formats (für automatische Anpassungen)
+CfgVersion=5
+; Erwartete Verbindung in Mbit/s (Standard 1000), 0 = automatisch (lokaler Adapter); z. B. 1000, 2500, 7500, 10000, 40000
+ExpectedLink=1000
+DoPing=1
+; iperf3 optional (benötigt iperf3-Server auf dem Gerät)
+DoIperf=0
+DoDisk=1
+; Ziel: Hostname, IPv4- oder IPv6-Adresse (gilt für Ping, iperf3 und DiskSpd)
+LastHost=
+; Freigabe auf dem Ziel, z. B. daten\test (ergibt \\<Ziel>\daten\test) – oder lokaler Pfad wie D:\Test
+LastShare=
+; Adresse bei Hostnamen: auto (Windows wählt) | 4 (nur IPv4) | 6 (nur IPv6) | both (IPv4 und IPv6 nacheinander)
+AddrFamily=auto
+LastUser=
+; zuletzt verwendete Ziele, durch | getrennt
+RecentHosts=
+AutoHistory=1
+OpenReport=1
+; Zwischenstufen 2,5 / 5 / 7,5 Gbit/s anzeigen
+ShowMultiGig=1
+; Diagramm-Skala: 0 = automatisch, 4 = bis 10 Gbit/s, 5 = bis 100 Gbit/s (40 Gbit/s sichtbar)
+ScaleMax=0
+CsvDecimalComma=1
+; Rohausgaben ins Protokoll
+LogRaw=1
+; Protokoll zusätzlich in Datei
+LogToFile=0
+
+[Tools]
+; leer = automatisch suchen (bevorzugt tools\iperf3\)
+IPerfPath=
+; leer = automatisch suchen (bevorzugt tools\diskspd\)
+DiskSpdPath=
+
+[IPerf]
+Port=5201
+; Sekunden (nur Profil custom)
+Duration=10
+; ausgeblendete Einschwingzeit in s (nur Profil custom)
+Omit=2
+; parallele Streams (-P)
+Streams=4
+Upload=1
+Download=1
+; TCP | UDP
+Protocol=TCP
+; UDP-Zielrate gesamt in Mbit/s
+UdpBandwidth=1000
+; TCP-Fenster (-w), z. B. 1M; leer = Standard
+Window=
+; ms, 0 = Option nicht verwenden (iperf3 < 3.8)
+ConnectTimeout=3000
+ExtraArgs=
+
+[DiskSpd]
+; Testdateigröße (nur Profil custom)
+FileSizeMB=4096
+; Sekunden (nur Profil custom)
+Duration=20
+; Aufwärmzeit in s (nur Profil custom)
+Warmup=5
+SeqBlockKB=1024
+SeqQueue=8
+SeqThreads=1
+RndBlockKB=4
+RndQueue=32
+RndThreads=4
+SeqWrite=1
+SeqRead=1
+RndWrite=0
+RndRead=1
+; 0 = -Sh (ohne Cache, Write-Through), 1 = -Su, 2 = mit Windows-Cache
+CacheMode=0
+; Zufallsdaten schreiben (-Z)
+RandomData=1
+DeleteFile=1
+; UNC-Pfad temporär als Laufwerk verbinden
+MapDrive=0
+ExtraArgs=
+
+[Ping]
+; Anzahl Pings (nur Profil custom)
+Count=10
+TimeoutMs=1000
+
+[Rating]
+; Schwelle 'Sehr gut' in % der Netto-Erwartung
+Excellent=85
+; Schwelle 'Gut'
+Good=60
+; Schwelle 'Mäßig'
+Ok=35
+; Netto-Anteil des Nennwerts in %
+TcpEfficiency=95

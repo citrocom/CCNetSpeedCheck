@@ -1,0 +1,23 @@
+# Kompilate
+*.exe
+# Messwerkzeuge (nicht Bestandteil des Repositorys) – nur die Hinweisdateien bleiben
+/tools/*
+!/tools/README.md
+!/tools/README.de.md
+!/tools/iperf3/
+!/tools/diskspd/
+/tools/iperf3/*
+!/tools/iperf3/README.txt
+/tools/diskspd/*
+!/tools/diskspd/README.txt
+# Laufzeitdaten
+CCNetSpeedCheck.ini
+CCNetSpeedCheck.log
+CCNetSpeedCheck_Verlauf.csv
+tests/output/
+tests/tools/
+# AutoIt3Wrapper
+BackUp/
+*.au3.tbl
+# Release-Ausgabe
+/release/

@@ -1,0 +1,6 @@
+
+Command Line: diskspd.exe -d10 Z:\nope.dat
+
+Error opening file: Z:\nope.dat [2]
+There has been an error during threads execution
+Error generating I/O requests

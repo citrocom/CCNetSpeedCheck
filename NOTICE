@@ -1,0 +1,47 @@
+CCNetSpeedCheck
+Copyright (C) 2026 Markus Debus, CITRO Computer
+https://github.com/citrocom/CCNetSpeedCheck
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the file LICENSE for the full license text.
+
+ADDITIONAL TERMS PURSUANT TO SECTION 7(b) OF THE GNU GPL VERSION 3
+-------------------------------------------------------------------
+
+The following reasonable legal notice and author attribution must be preserved
+in all copies, modified versions and works based on this program (including
+programs that incorporate substantial parts of its source code):
+
+  "Based on CCNetSpeedCheck by Markus Debus, CITRO Computer
+   (https://github.com/citrocom/CCNetSpeedCheck)"
+
+This attribution must be shown
+  a) in the documentation (e.g. README) of the distributed work, and
+  b) where the work displays copyright or "About" information in its user
+     interface, at a comparable place.
+
+Modified versions must be marked as such and must not be presented as the
+original version.
+
+ZUSÄTZLICHE BEDINGUNG NACH §7(b) GNU GPL v3 (deutsche Zusammenfassung)
+--------------------------------------------------------------------
+
+Bei Weitergabe dieses Programms, veränderter Fassungen oder darauf aufbauender
+Werke ist der oben genannte Urheberhinweis ("Based on CCNetSpeedCheck by Markus
+Debus, CITRO Computer") in der Dokumentation sowie – falls vorhanden – in der
+Info-/Copyright-Anzeige des Programms beizubehalten. Veränderte Fassungen sind
+als solche zu kennzeichnen. Maßgeblich ist der englische Text oben.
+
+THIRD-PARTY TOOLS (NOT PART OF THIS PROJECT)
+--------------------------------------------
+
+CCNetSpeedCheck calls the following separately distributed programs. They are
+not included in this repository and are subject to their own licenses:
+
+  * iperf3  – Copyright (c) The Regents of the University of California,
+              through Lawrence Berkeley National Laboratory (ESnet).
+              BSD-3-Clause license. https://github.com/esnet/iperf
+  * DiskSpd – Copyright (c) Microsoft Corporation. MIT license.
+              https://github.com/microsoft/diskspd
