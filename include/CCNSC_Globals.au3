@@ -8,7 +8,7 @@
 Global Const $CCNSC_NAME = "CCNetSpeedCheck"
 ; Must match #AutoIt3Wrapper_Res_Fileversion in the main script. The compiled program reads its
 ; version from the file properties instead (see _App_Version()); _release.au3 checks both values.
-Global Const $CCNSC_VERSION_SRC = "1.0.0"
+Global Const $CCNSC_VERSION_SRC = "1.1.0"
 Global Const $CCNSC_URL = "https://github.com/citrocom/CCNetSpeedCheck"
 Global Const $CCNSC_URL_IPERF = "https://github.com/ar51an/iperf3-win-builds/releases"
 Global Const $CCNSC_URL_DISKSPD = "https://github.com/microsoft/diskspd/releases"

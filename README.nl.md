@@ -17,7 +17,7 @@ CCNetSpeedCheck meet de netwerkdoorvoer met **iperf3** en de lees-/schrijfsnelhe
   - snelheidsmeter met logaritmische schaal (1 Mbit/s tot 10 Gbit/s, indien nodig of via instelling tot 100 Gbit/s)
   - staafdiagram van alle resultaten met referentielijnen voor de gangbare snelheden
   - markering voor de verwachte verbinding
-- **Beoordeling:** ten opzichte van de *verwachting*. Standaard 1 Gbit/s; anders een vaste waarde van 10 Mbit/s tot 40 Gbit/s of automatisch via de netwerkadapter waarmee het doel wordt bereikt. Nettowaarden gelden: 1 Gbit/s ≈ 950 Mbit/s TCP-nuttige gegevens.
+- **Beoordeling:** ten opzichte van de *verwachting*. Standaard 1 Gbit/s; anders een vaste waarde van 10 Mbit/s tot 40 Gbit/s of automatisch via de netwerkadapter waarmee het doel wordt bereikt. Nettowaarden gelden: 1 Gbit/s ≈ 950 Mbit/s TCP-nuttige gegevens. De verwachting kan op elk moment worden gewijzigd – ook tijdens of na de meting – en de beoordeling wordt direct bijgewerkt.
 - **Automatische opmerkingen:** bijv. sterke asymmetrie upload/download, veel TCP-retransmissies, pakketverlies, share veel langzamer dan het netwerk, adapter langzamer dan verwacht, bottleneck bij een lagere standaardsnelheid.
 - **Profielen:** Snel, Standaard, Grondig of Aangepast. De geschatte duur wordt vooraf getoond.
 - **Export:** HTML-rapport (één bestand met ingesloten grafiek), PNG-grafiek, CSV en tekstsamenvatting voor tickets/e-mails.

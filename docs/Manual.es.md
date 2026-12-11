@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Manual
 
-Versión 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Versión 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Personalizado | valores de *Ajustes* | | | |
 
   Todos los demás parámetros (flujos, tamaños de bloque, pruebas …) proceden siempre de los ajustes.
-- *Esperado*: referencia para la valoración, por defecto **1 Gbit/s**. Puede elegir de 10 Mbit/s a 40 Gbit/s o *Automático*. *Automático* usa la velocidad de enlace del adaptador local por el que se llega al destino. Si no puede determinarse, se estima.
 
 Debajo del perfil se muestran el alcance y la **duración estimada**.
 
@@ -135,6 +134,7 @@ Si falla la conexión iperf3, se omite el segundo sentido. Si no puede crearse e
 
 ### 4.2 El gráfico
 
+- **Esperado (encima del gráfico):** referencia para la valoración, por defecto **1 Gbit/s**. Puede elegir de 10 Mbit/s a 40 Gbit/s o *Automático*. *Automático* usa la velocidad de enlace del adaptador local por el que se llega al destino. Si no puede determinarse, se estima. Se puede cambiar en cualquier momento: antes, durante o después de una medición, también para una medición cargada del historial. La valoración, el gráfico, las indicaciones y las exportaciones se recalculan al instante.
 - **Cabecera:** destino, dirección IP, hora, adaptador local, conexión esperada (con su origen) y recurso compartido.
 - **Velocímetro:** mejor rendimiento de la medición. Los valores de red tienen prioridad; si no, se usa el mejor valor secuencial del recurso compartido. La escala es logarítmica (1 M … 10 G). El triángulo azul marca la conexión esperada. Sin valor, la aguja reposa en gris al inicio de la escala.
 - **Valoración:**
@@ -376,7 +376,7 @@ Para cualquier problema ayuda el **registro** con las líneas de comandos exacta
 
 ## 11. Compilación y pruebas
 
-- **Compilar:** abra `CCNetSpeedCheck.au3` en SciTE y compile con F7 (AutoIt3Wrapper). Las directivas establecen versión de archivo, versión de producto, descripción, copyright, idioma 1031 y la dirección de GitHub en las propiedades del archivo.
+- **Compilar:** abra `CCNetSpeedCheck.au3` en SciTE y compile con F7 (AutoIt3Wrapper). Las directivas establecen versión de archivo, versión de producto, descripción, copyright, nombre del producto, empresa e idioma 1031 en las propiedades del archivo.
   - Para una nueva versión, aumente `Res_Fileversion` y `Res_ProductVersion` **juntos** y ajuste `$CCNSC_VERSION_SRC` en `include\CCNSC_Globals.au3`.
   - `Res_Fileversion_AutoIncrement=y` solo aumentaría la versión de archivo; la versión de producto se quedaría atrás.
 - **Textos de idioma:** la fuente son los archivos `lang\*.lng`. Tras modificarlos, ejecute `AutoIt3.exe _genlang.au3`; genera `include\CCNSC_LangData.au3`, que integra todos los idiomas en el EXE. La autoprueba comprueba en cada idioma las claves que faltan y los marcadores de posición, y avisa si los datos integrados son más antiguos que los archivos `.lng` (entonces vuelva a ejecutar `_genlang.au3`).

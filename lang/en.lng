@@ -177,6 +177,7 @@ chart.profile=Profile: %1
 chart.adapter=Local adapter: %1
 chart.adapter.unknown=Local adapter: %1 (speed unknown)
 chart.expected=Expected: %1 (%2, net ≈ %3)
+log.expected.changed=Expected link changed: %1 – rating recalculated.
 chart.share=Share: %1
 chart.best=Best throughput
 chart.novalue=no throughput value yet
@@ -294,8 +295,9 @@ ui.tip.ping=Sends several pings and determines avg/min/max and packet loss.
 ui.lbl.profile=Profile:
 ui.tip.profile=Quick / Standard / Thorough set duration, test file size and ping count.\nCustom uses the values from the “Settings” page.
 ui.lbl.expected=Expected link:
+ui.hint.expected=Can be changed at any time – also during or after the measurement; the rating is recalculated immediately.
 ui.exp.auto=Automatic (local adapter)
-ui.tip.expected=Reference for the rating (default: 1 Gbit/s).\nAutomatic = link speed of the network adapter used to reach the target.
+ui.tip.expected=Reference for the rating (default: 1 Gbit/s).\nAutomatic = link speed of the network adapter used to reach the target.\nCan be changed at any time – also during or after a measurement; the rating is recalculated immediately.
 ui.grp.run=Run
 ui.btn.start=Start measurement
 ui.tip.start=Runs all selected measurements one after another.

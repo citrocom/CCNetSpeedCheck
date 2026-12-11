@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Podręcznik
 
-Wersja 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Wersja 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Własny | wartości z *Ustawień* | | | |
 
   Wszystkie pozostałe parametry (strumienie, rozmiary bloków, testy …) zawsze pochodzą z ustawień.
-- *Oczekiwane łącze*: punkt odniesienia dla oceny, domyślnie **1 Gbit/s**. Można wybrać od 10 Mbit/s do 40 Gbit/s lub *Automatycznie*. *Automatycznie* używa prędkości łącza lokalnej karty, przez którą osiągany jest cel. Jeśli nie można jej ustalić, jest szacowana.
 
 Pod profilem wyświetlany jest zakres i **szacowany czas trwania**.
 
@@ -135,6 +134,7 @@ Jeśli połączenie iperf3 się nie powiedzie, drugi kierunek jest pomijany. Je�
 
 ### 4.2 Wykres
 
+- **Oczekiwane łącze (nad wykresem):** punkt odniesienia dla oceny, domyślnie **1 Gbit/s**. Można wybrać od 10 Mbit/s do 40 Gbit/s lub *Automatycznie*. *Automatycznie* używa prędkości łącza lokalnej karty, przez którą osiągany jest cel. Jeśli nie można jej ustalić, jest szacowana. Można je zmienić w dowolnej chwili – przed pomiarem, w jego trakcie lub po nim, także dla pomiaru wczytanego z historii. Ocena, wykres, wskazówki i eksporty są od razu przeliczane.
 - **Nagłówek:** cel, adres IP, czas, lokalna karta, oczekiwane łącze (ze źródłem) i udział.
 - **Wskaźnik:** najlepsza przepustowość pomiaru. Wartości sieciowe mają pierwszeństwo, w przeciwnym razie używana jest najlepsza wartość sekwencyjna udziału. Skala jest logarytmiczna (1 M … 10 G). Niebieski trójkąt oznacza oczekiwane łącze. Bez wartości wskazówka spoczywa wyszarzona na początku skali.
 - **Ocena:**
@@ -376,7 +376,7 @@ Przy wszystkich problemach pomaga **dziennik** z dokładnymi wierszami poleceń.
 
 ## 11. Kompilacja i testy
 
-- **Kompilacja:** otwórz `CCNetSpeedCheck.au3` w SciTE i skompiluj klawiszem F7 (AutoIt3Wrapper). Dyrektywy ustawiają wersję pliku, wersję produktu, opis, prawa autorskie, język 1031 i adres GitHub we właściwościach pliku.
+- **Kompilacja:** otwórz `CCNetSpeedCheck.au3` w SciTE i skompiluj klawiszem F7 (AutoIt3Wrapper). Dyrektywy ustawiają wersję pliku, wersję produktu, opis, prawa autorskie, nazwę produktu, firmę i język 1031 we właściwościach pliku.
   - Dla nowej wersji zwiększ `Res_Fileversion` i `Res_ProductVersion` **razem** i dostosuj `$CCNSC_VERSION_SRC` w `include\CCNSC_Globals.au3`.
   - `Res_Fileversion_AutoIncrement=y` zwiększałoby tylko wersję pliku; wersja produktu pozostawałaby w tyle.
 - **Teksty językowe:** źródłem są pliki `lang\*.lng`. Po zmianach uruchom `AutoIt3.exe _genlang.au3`; generuje on `include\CCNSC_LangData.au3`, który osadza wszystkie języki w pliku EXE. Autotest sprawdza w każdym języku brakujące klucze i symbole zastępcze oraz zgłasza, gdy osadzone dane są starsze niż pliki `.lng` (należy wtedy ponownie uruchomić `_genlang.au3`).

@@ -17,7 +17,7 @@ CCNetSpeedCheck measures network throughput with **iperf3** and the read/write s
   - gauge with logarithmic scale (1 Mbit/s to 10 Gbit/s, up to 100 Gbit/s if needed or by setting)
   - bar chart of all results with reference lines for the common speeds
   - marker for the expected link
-- **Rating:** against the *expected link*. Default is 1 Gbit/s; alternatively fixed 10 Mbit/s to 40 Gbit/s or automatically via the network adapter used to reach the target. Net values apply: 1 Gbit/s ≈ 950 Mbit/s TCP payload.
+- **Rating:** against the *expected link*. Default is 1 Gbit/s; alternatively fixed 10 Mbit/s to 40 Gbit/s or automatically via the network adapter used to reach the target. Net values apply: 1 Gbit/s ≈ 950 Mbit/s TCP payload. The expected link can be changed at any time – also during or after the measurement – and the rating updates immediately.
 - **Automatic notes:** e.g. strong upload/download asymmetry, many TCP retransmits, packet loss, share much slower than the network, adapter slower than expected, bottleneck at a lower standard speed.
 - **Profiles:** Quick, Standard, Thorough or Custom. The estimated duration is shown in advance.
 - **Export:** HTML report (one file with embedded chart), PNG chart, CSV and text summary for tickets/e-mails.

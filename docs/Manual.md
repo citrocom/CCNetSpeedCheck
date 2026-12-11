@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Manual
 
-Version 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Version 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Custom | values from *Settings* | | | |
 
   All other parameters (streams, block sizes, tests …) always come from the settings.
-- *Expected link*: reference for the rating, default **1 Gbit/s**. You can choose 10 Mbit/s to 40 Gbit/s or *Automatic*. *Automatic* uses the link speed of the local adapter through which the target is reached. If it cannot be determined, it is estimated.
 
 Below the profile, the scope and the **estimated duration** are shown.
 
@@ -135,6 +134,7 @@ If the iperf3 connection fails, the second direction is skipped. If the test fil
 
 ### 4.2 The chart
 
+- **Expected link (above the chart):** reference for the rating, default **1 Gbit/s**. You can choose 10 Mbit/s to 40 Gbit/s or *Automatic*. *Automatic* uses the link speed of the local adapter through which the target is reached. If it cannot be determined, it is estimated. It can be changed at any time – before, during or after a measurement, also for a measurement loaded from the history. Rating, chart, notes and exports are recalculated immediately.
 - **Header:** target, IP address, time, local adapter, expected link (with source) and share.
 - **Gauge:** best throughput of the measurement. Network values take precedence, otherwise the best sequential share value is used. The scale is logarithmic (1 M … 10 G). The blue triangle marks the expected link. Without a value the needle rests greyed out at the start of the scale.
 - **Rating:**
@@ -376,7 +376,7 @@ For all problems the **log** with the exact command lines helps. They can also b
 
 ## 11. Building and testing
 
-- **Compiling:** open `CCNetSpeedCheck.au3` in SciTE and build with F7 (AutoIt3Wrapper). The directives set file version, product version, description, copyright, language 1031 and the GitHub address in the file properties.
+- **Compiling:** open `CCNetSpeedCheck.au3` in SciTE and build with F7 (AutoIt3Wrapper). The directives set file version, product version, description, copyright, product name, company and language 1031 in the file properties.
   - For a new version, increase `Res_Fileversion` and `Res_ProductVersion` **together** and adjust `$CCNSC_VERSION_SRC` in `include\CCNSC_Globals.au3`.
   - `Res_Fileversion_AutoIncrement=y` would only increase the file version; the product version would lag behind.
 - **Language texts:** the sources are the files `lang\*.lng`. After changes run `AutoIt3.exe _genlang.au3`; it generates `include\CCNSC_LangData.au3`, which embeds all languages in the EXE. The self-test checks every language for missing keys and placeholders and reports if the embedded data is older than the `.lng` files (then run `_genlang.au3` again).

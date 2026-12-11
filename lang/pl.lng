@@ -176,6 +176,7 @@ chart.profile=Profil: %1
 chart.adapter=Karta lokalna: %1
 chart.adapter.unknown=Karta lokalna: %1 (prędkość nieznana)
 chart.expected=Oczekiwane: %1 (%2, netto ≈ %3)
+log.expected.changed=Zmieniono oczekiwane łącze: %1 – ocena przeliczona.
 chart.share=Udział: %1
 chart.best=Najlepsza przepustowość
 chart.novalue=brak wartości przepustowości
@@ -293,8 +294,9 @@ ui.tip.ping=Wysyła kilka pingów i wyznacza śr./min/maks oraz utratę pakietó
 ui.lbl.profile=Profil:
 ui.tip.profile=Szybki / Standardowy / Dokładny określają czas, rozmiar pliku testowego i liczbę pingów.\nWłasny używa wartości ze strony „Ustawienia”.
 ui.lbl.expected=Oczekiwane łącze:
+ui.hint.expected=Można zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana.
 ui.exp.auto=Automatycznie (karta lokalna)
-ui.tip.expected=Odniesienie dla oceny (domyślnie: 1 Gbit/s).\nAutomatycznie = prędkość łącza karty sieciowej, przez którą osiągany jest cel.
+ui.tip.expected=Odniesienie dla oceny (domyślnie: 1 Gbit/s).\nAutomatycznie = prędkość łącza karty sieciowej, przez którą osiągany jest cel.\nMożna zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana.
 ui.grp.run=Przebieg
 ui.btn.start=Rozpocznij pomiar
 ui.tip.start=Wykonuje kolejno wszystkie wybrane pomiary.

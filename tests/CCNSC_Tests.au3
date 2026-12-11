@@ -359,6 +359,21 @@ For $j = 0 To UBound($aIds) - 1
     _Check("LANGID 0x" & Hex($aIds[$j][0], 4), _Lang_FromLangId($aIds[$j][0]), $aIds[$j][1])
 Next
 _Check("LANGID Russisch -> en", _Lang_FromLangId(0x0419), "en")
+; --- changing the expectation afterwards re-rates the same results ---------
+_Res_Clear()
+_Res_Add($KIND_NET, "Netzwerk Upload (dieser PC → Gerät)", "Upload (iperf3)", 940.26, 0, 0, 3, -1, -1, 0, "", True, "", "iperf3")
+_RunSet("LinkMbit", 10000)
+_CfgSet("General.ExpectedLink", 1000)
+_Rate_ComputeExpected()
+_Check("Erwartung 1 Gbit/s -> 99 %", Round(_Rate_Percent(940.26)), 99)
+_CfgSet("General.ExpectedLink", 10000)
+_Rate_ComputeExpected()
+_Check("Erwartung danach 10 Gbit/s -> 10 %", Round(_Rate_Percent(940.26)), 10)
+_CfgSet("General.ExpectedLink", 0)
+_Rate_ComputeExpected()
+_Check("Erwartung danach automatisch = Adapter", _Rate_Expected() & "|" & _RunGet("ExpectedSrc"), "10000|adapter")
+_CfgSet("General.ExpectedLink", 1000)
+
 ; --- settings migration of older INI files ------------------------------
 Global $sIniSave = $g_sIniFile
 $g_sIniFile = $g_sOutDir & "\migrate_v2.ini"

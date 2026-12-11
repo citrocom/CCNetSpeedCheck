@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Handleiding
 
-Versie 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Versie 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Aangepast | waarden uit *Instellingen* | | | |
 
   Alle overige parameters (streams, blokgroottes, tests …) komen altijd uit de instellingen.
-- *Verwachting*: referentie voor de beoordeling, standaard **1 Gbit/s**. U kunt 10 Mbit/s tot 40 Gbit/s of *Automatisch* kiezen. *Automatisch* gebruikt de verbindingssnelheid van de lokale adapter waarmee het doel wordt bereikt. Kan die niet worden bepaald, dan wordt ze geschat.
 
 Onder het profiel worden de omvang en de **geschatte duur** getoond.
 
@@ -135,6 +134,7 @@ Mislukt de iperf3-verbinding, dan wordt de tweede richting overgeslagen. Kan het
 
 ### 4.2 De grafiek
 
+- **Verwachting (boven de grafiek):** referentie voor de beoordeling, standaard **1 Gbit/s**. U kunt 10 Mbit/s tot 40 Gbit/s of *Automatisch* kiezen. *Automatisch* gebruikt de verbindingssnelheid van de lokale adapter waarmee het doel wordt bereikt. Kan die niet worden bepaald, dan wordt ze geschat. Ze kan op elk moment worden gewijzigd – voor, tijdens of na een meting, ook voor een meting uit de geschiedenis. Beoordeling, grafiek, opmerkingen en exports worden direct opnieuw berekend.
 - **Koptekst:** doel, IP-adres, tijd, lokale adapter, verwachte verbinding (met bron) en share.
 - **Snelheidsmeter:** beste doorvoer van de meting. Netwerkwaarden hebben voorrang, anders geldt de beste sequentiële sharewaarde. De schaal is logaritmisch (1 M … 10 G). De blauwe driehoek markeert de verwachte verbinding. Zonder waarde staat de naald grijs aan het begin van de schaal.
 - **Beoordeling:**
@@ -376,7 +376,7 @@ Bij alle problemen helpt het **logboek** met de exacte opdrachtregels. Die kunne
 
 ## 11. Compileren en testen
 
-- **Compileren:** open `CCNetSpeedCheck.au3` in SciTE en compileer met F7 (AutoIt3Wrapper). De directives stellen bestandsversie, productversie, beschrijving, copyright, taal 1031 en het GitHub-adres in de bestandseigenschappen in.
+- **Compileren:** open `CCNetSpeedCheck.au3` in SciTE en compileer met F7 (AutoIt3Wrapper). De directives stellen bestandsversie, productversie, beschrijving, copyright, productnaam, bedrijf en taal 1031 in de bestandseigenschappen in.
   - Verhoog voor een nieuwe versie `Res_Fileversion` en `Res_ProductVersion` **samen** en pas `$CCNSC_VERSION_SRC` in `include\CCNSC_Globals.au3` aan.
   - `Res_Fileversion_AutoIncrement=y` zou alleen de bestandsversie verhogen; de productversie zou achterblijven.
 - **Taalteksten:** de bron zijn de bestanden `lang\*.lng`. Voer na wijzigingen `AutoIt3.exe _genlang.au3` uit; dat genereert `include\CCNSC_LangData.au3`, waarmee alle talen in de EXE worden ingesloten. De zelftest controleert elke taal op ontbrekende sleutels en plaatsaanduidingen en meldt als de ingesloten gegevens ouder zijn dan de `.lng`-bestanden (voer dan `_genlang.au3` opnieuw uit).

@@ -17,7 +17,7 @@ CCNetSpeedCheck mide el rendimiento de red con **iperf3** y la velocidad de lect
   - velocímetro con escala logarítmica (1 Mbit/s a 10 Gbit/s, hasta 100 Gbit/s si es necesario o por ajuste)
   - gráfico de barras de todos los resultados con líneas de referencia para las velocidades habituales
   - marca de la conexión esperada
-- **Valoración:** frente a la *conexión esperada*. Por defecto 1 Gbit/s; alternativamente un valor fijo de 10 Mbit/s a 40 Gbit/s o automáticamente a través del adaptador de red usado para llegar al destino. Se aplican valores netos: 1 Gbit/s ≈ 950 Mbit/s de datos útiles TCP.
+- **Valoración:** frente a la *conexión esperada*. Por defecto 1 Gbit/s; alternativamente un valor fijo de 10 Mbit/s a 40 Gbit/s o automáticamente a través del adaptador de red usado para llegar al destino. Se aplican valores netos: 1 Gbit/s ≈ 950 Mbit/s de datos útiles TCP. La conexión esperada se puede cambiar en cualquier momento, también durante o después de la medición, y la valoración se actualiza al instante.
 - **Indicaciones automáticas:** p. ej. fuerte asimetría subida/bajada, muchas retransmisiones TCP, pérdida de paquetes, recurso compartido mucho más lento que la red, adaptador más lento de lo esperado, cuello de botella en una velocidad estándar inferior.
 - **Perfiles:** Rápido, Estándar, Exhaustivo o Personalizado. La duración estimada se muestra de antemano.
 - **Exportación:** informe HTML (un archivo con el gráfico incrustado), gráfico PNG, CSV y resumen de texto para tickets/correos.

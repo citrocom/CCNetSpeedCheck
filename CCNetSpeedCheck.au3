@@ -4,14 +4,13 @@
 #AutoIt3Wrapper_Outfile=CCNetSpeedCheck.exe
 #AutoIt3Wrapper_Outfile_x64=CCNetSpeedCheck_x64.exe
 #AutoIt3Wrapper_UseX64=n
-#AutoIt3Wrapper_Res_Fileversion=1.0.0.0
-#AutoIt3Wrapper_Res_ProductVersion=1.0.0.0
+#AutoIt3Wrapper_Res_Fileversion=1.1.0.0
+#AutoIt3Wrapper_Res_ProductVersion=1.1.0.0
 #AutoIt3Wrapper_Res_Description=CCNetSpeedCheck - Netzwerk- und Freigabe-Geschwindigkeitstest mit iperf3 und DiskSpd
 #AutoIt3Wrapper_Res_ProductName=CCNetSpeedCheck
 #AutoIt3Wrapper_Res_CompanyName=CITRO Computer
 #AutoIt3Wrapper_Res_LegalCopyright=(c) 2026 Markus Debus, CITRO Computer
 #AutoIt3Wrapper_Res_Language=1031
-#AutoIt3Wrapper_Res_Comment=https://github.com/citrocom/CCNetSpeedCheck
 #AutoIt3Wrapper_Res_Fileversion_AutoIncrement=n
 #AutoIt3Wrapper_Run_Au3Check=y
 #AutoIt3Wrapper_Au3Check_Parameters=-d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7
@@ -23,7 +22,6 @@
 ;     would then fall behind. Therefore deliberately "n" and maintained manually.
 ;   * Res_Language=1031 (primary language German); the user interface is multilingual
 ;     (de, en, fr, es, it, pl, nl – embedded; further languages via lang\*.lng).
-;   * Res_Comment (singular!) contains the GitHub address (shown in the file properties).
 
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 Markus Debus, CITRO Computer
@@ -82,9 +80,13 @@ Opt("GUICloseOnESC", 0)
 ; Layout
 ; ---------------------------------------------------------------------------
 Global Const $GUI_W = 1060, $GUI_H = 730
-Global Const $CHART_X = 410, $CHART_Y = 94, $CHART_W = 636, $CHART_H = 620
+; the chart sits below a strip with the expectation selection (y 94..122)
+Global Const $CHART_X = 410, $CHART_Y = 124, $CHART_W = 636, $CHART_H = 590
 Global Const $COLOR_HEAD = 0x1F4E79
 Global Const $COLOR_HINT = 0x6B7A89
+; status text of the last finished measurement without the rating part (re-rated when the expectation changes)
+Global $g_sStatusBase = ""
+Global Const $g_sExpectedValues = "0|10|100|1000|2500|5000|7500|10000|40000"
 
 ; ---------------------------------------------------------------------------
 ; GUI controls
@@ -166,9 +168,11 @@ Func _Main()
                 _Gui_HostCheck()
             Case $idBtnShare
                 _Gui_BrowseShare()
-            Case $idChkIperf, $idChkDisk, $idChkPing, $idCmbProfile, $idCmbExpected
+            Case $idChkIperf, $idChkDisk, $idChkPing, $idCmbProfile
                 _Gui_EnableDeps()
                 _Gui_UpdateProfileInfo()
+            Case $idCmbExpected
+                _Gui_ExpectedChanged()
             Case $idBtnHtml
                 _Export_Html()
             Case $idBtnPng
@@ -406,9 +410,7 @@ Func _Gui_CreateMeasureTab()
     $idChkPing = _UI_ComboMap(_T("ui.items.yesno"), "1|0", "General.DoPing", 140, 331, 248, _T("ui.tip.ping"))
     GUICtrlCreateLabel(_T("ui.lbl.profile"), 28, 365, 110, 18)
     $idCmbProfile = _UI_ComboMap(_Gui_ProfileItems(), _ArrJoin($g_aProfileIds), "General.Profile", 140, 361, 248, _T("ui.tip.profile"))
-    GUICtrlCreateLabel(_T("ui.lbl.expected"), 28, 395, 110, 18)
-    $idCmbExpected = _UI_ComboMap(_Gui_ExpectedItems(), "0|10|100|1000|2500|5000|7500|10000|40000", "General.ExpectedLink", 140, 391, 248, _T("ui.tip.expected"))
-    $idLblProfileInfo = GUICtrlCreateLabel("", 28, 420, 362, 44)
+    $idLblProfileInfo = GUICtrlCreateLabel("", 28, 394, 362, 66)
     GUICtrlSetColor($idLblProfileInfo, $COLOR_HINT)
 
     ; --- procedure ---
@@ -437,6 +439,18 @@ Func _Gui_CreateMeasureTab()
     _Lock($idBtnCopy)
     _Lock($idBtnCsv)
     GUICtrlCreateGroup("", -99, -99, 1, 1)
+
+    ; --- expectation (above the chart) ---
+    ; Not locked during a measurement: the expectation can be changed before, during and after a
+    ; measurement (also for a run loaded from the history) – the rating is recalculated at once.
+    GUICtrlCreateLabel(_T("ui.lbl.expected"), $CHART_X + 10, 99, 132, 18, $SS_RIGHT)
+    $idCmbExpected = GUICtrlCreateCombo("", $CHART_X + 146, 95, 200, 24, BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
+    GUICtrlSetData($idCmbExpected, _Gui_ExpectedItems())
+    GUICtrlSetTip($idCmbExpected, _T("ui.tip.expected"))
+    _Bind($idCmbExpected, "General.ExpectedLink", "combomap", $g_sExpectedValues)
+    Local $idExpHint = GUICtrlCreateLabel(_T("ui.hint.expected"), $CHART_X + 354, 94, $CHART_W - 364, 28)
+    GUICtrlSetColor($idExpHint, $COLOR_HINT)
+    GUICtrlSetFont($idExpHint, 8)
 
     ; --- chart ---
     $idPicChart = GUICtrlCreatePic("", $CHART_X, $CHART_Y, $CHART_W, $CHART_H)
@@ -967,6 +981,30 @@ Func _Gui_UpdateProgress()
     EndIf
 EndFunc   ;==>_Gui_UpdateProgress
 
+; Expectation changed (before, during or after a measurement): store it and re-rate the
+; current results – including a measurement loaded from the history
+; Status line after a measurement: "<status>  Best value: <rate> – <rating>"
+Func _Gui_ShowBestStatus()
+    Local $iHead = _Rate_HeadlineIndex()
+    Local $sStatus = $g_sStatusBase
+    If $iHead >= 0 Then $sStatus &= "  " & _TF("ui.status.best", _FmtRate($g_aResults[$iHead][$R_MBIT]), _RateName(_Rate_ForResult($iHead)))
+    GUICtrlSetData($idLblStatus, $sStatus)
+    $g_sLastStatus = $sStatus
+EndFunc   ;==>_Gui_ShowBestStatus
+
+Func _Gui_ExpectedChanged()
+    Local $aV = StringSplit($g_sExpectedValues, "|", 2)
+    Local $iSel = _GUICtrlComboBox_GetCurSel(GUICtrlGetHandle($idCmbExpected))
+    If $iSel < 0 Or $iSel >= UBound($aV) Then Return
+    _CfgSet("General.ExpectedLink", $aV[$iSel])
+    _Rate_ComputeExpected()
+    _Gui_RefreshChart()
+    If Not _Runner_IsRunning() And $g_sStatusBase <> "" Then _Gui_ShowBestStatus()
+    Local $sExp = _Rate_ExpSrcText()
+    If _Rate_Expected() > 0 Then $sExp = _FmtRate(_Rate_Expected()) & " (" & $sExp & ")"
+    _Log(_TF("log.expected.changed", $sExp))
+EndFunc   ;==>_Gui_ExpectedChanged
+
 Func _Gui_RefreshChart()
     Local $hBmp = _Chart_Render($CHART_W, $CHART_H)
     Local $hHBmp = _GDIPlus_BitmapCreateHBITMAPFromBitmap($hBmp)
@@ -1012,6 +1050,7 @@ Func _Measure_Start()
 EndFunc   ;==>_Measure_Start
 
 Func _Measure_StartInner()
+    $g_sStatusBase = ""
     _Gui_ControlsToCfg()
     Local $sHost = GUICtrlRead($idCmbHost)
     Local $sShare = GUICtrlRead($idInpShare)
@@ -1099,11 +1138,8 @@ Func _OnRunFinished()
     For $i = 0 To UBound($g_aResults) - 1
         If _Res_IsError($i) Then $iFail += 1
     Next
-    Local $iHead = _Rate_HeadlineIndex()
-    Local $sStatus = _Runner_Status()
-    If $iHead >= 0 Then $sStatus &= "  " & _TF("ui.status.best", _FmtRate($g_aResults[$iHead][$R_MBIT]), _RateName(_Rate_ForResult($iHead)))
-    GUICtrlSetData($idLblStatus, $sStatus)
-    $g_sLastStatus = $sStatus
+    $g_sStatusBase = _Runner_Status()
+    _Gui_ShowBestStatus()
 
     ; command line mode
     If $g_sCmdReport <> "" Then
@@ -1619,8 +1655,11 @@ Func _Gui_HistShowSelected()
         MsgBox(48, $CCNSC_NAME, _T("ui.msg.notinhistory"), 0, $g_hGui)
         Return
     EndIf
+    ; rate with the expectation selected above the chart (it can be changed afterwards as well)
+    _Rate_ComputeExpected()
     _Gui_RefreshChart()
     GUICtrlSetState($idTabMeasure, $GUI_SHOW)
+    $g_sStatusBase = ""
     GUICtrlSetData($idLblStatus, _TF("ui.status.fromhist", _FmtTime(_RunGet("Time"))))
     $g_sLastStatus = ""
     GUICtrlSetData($idLblTime, "")

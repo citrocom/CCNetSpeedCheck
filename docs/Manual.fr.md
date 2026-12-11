@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Manuel
 
-Version 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Version 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Personnalisé | valeurs des *Paramètres* | | | |
 
   Tous les autres paramètres (flux, tailles de bloc, tests …) proviennent toujours des paramètres.
-- *Débit attendu* : référence pour l'évaluation, par défaut **1 Gbit/s**. Vous pouvez choisir de 10 Mbit/s à 40 Gbit/s ou *Automatique*. *Automatique* utilise la vitesse de liaison de l'adaptateur local par lequel la cible est jointe. Si elle ne peut pas être déterminée, elle est estimée.
 
 Sous le profil s'affichent l'étendue et la **durée estimée**.
 
@@ -135,6 +134,7 @@ Si la connexion iperf3 échoue, le second sens est ignoré. Si le fichier de tes
 
 ### 4.2 Le diagramme
 
+- **Débit attendu (au-dessus du diagramme):** référence pour l'évaluation, par défaut **1 Gbit/s**. Vous pouvez choisir de 10 Mbit/s à 40 Gbit/s ou *Automatique*. *Automatique* utilise la vitesse de liaison de l'adaptateur local par lequel la cible est jointe. Si elle ne peut pas être déterminée, elle est estimée. Il peut être modifié à tout moment – avant, pendant ou après une mesure, y compris pour une mesure chargée depuis l'historique. L'évaluation, le diagramme, les remarques et les exports sont recalculés immédiatement.
 - **En-tête :** cible, adresse IP, heure, adaptateur local, débit attendu (avec sa source) et partage.
 - **Jauge :** meilleur débit de la mesure. Les valeurs réseau sont prioritaires, sinon la meilleure valeur séquentielle du partage est utilisée. L'échelle est logarithmique (1 M … 10 G). Le triangle bleu marque le débit attendu. Sans valeur, l'aiguille repose grisée au début de l'échelle.
 - **Évaluation :**
@@ -376,7 +376,7 @@ Pour tous les problèmes, le **journal** avec les lignes de commande exactes est
 
 ## 11. Compilation et tests
 
-- **Compilation :** ouvrez `CCNetSpeedCheck.au3` dans SciTE et compilez avec F7 (AutoIt3Wrapper). Les directives définissent version de fichier, version de produit, description, copyright, langue 1031 et l'adresse GitHub dans les propriétés du fichier.
+- **Compilation :** ouvrez `CCNetSpeedCheck.au3` dans SciTE et compilez avec F7 (AutoIt3Wrapper). Les directives définissent version de fichier, version de produit, description, copyright, nom du produit, société et langue 1031 dans les propriétés du fichier.
   - Pour une nouvelle version, augmentez `Res_Fileversion` et `Res_ProductVersion` **ensemble** et adaptez `$CCNSC_VERSION_SRC` dans `include\CCNSC_Globals.au3`.
   - `Res_Fileversion_AutoIncrement=y` n'augmenterait que la version de fichier ; la version de produit resterait en retrait.
 - **Textes des langues :** la source est constituée des fichiers `lang\*.lng`. Après modification, exécutez `AutoIt3.exe _genlang.au3` ; il génère `include\CCNSC_LangData.au3`, qui intègre toutes les langues dans l'EXE. L'autotest vérifie pour chaque langue les clés manquantes et les espaces réservés, et signale si les données intégrées sont plus anciennes que les fichiers `.lng` (relancer alors `_genlang.au3`).

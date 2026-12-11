@@ -17,7 +17,7 @@ CCNetSpeedCheck mesure le débit réseau avec **iperf3** et la vitesse de lectur
   - jauge à échelle logarithmique (1 Mbit/s à 10 Gbit/s, jusqu'à 100 Gbit/s si nécessaire ou selon le réglage)
   - diagramme en barres de tous les résultats avec lignes de référence pour les débits courants
   - repère pour la connexion attendue
-- **Évaluation :** par rapport au *débit attendu*. Par défaut 1 Gbit/s ; sinon une valeur fixe de 10 Mbit/s à 40 Gbit/s ou automatiquement via la carte réseau utilisée pour joindre la cible. Les valeurs nettes s'appliquent : 1 Gbit/s ≈ 950 Mbit/s de données utiles TCP.
+- **Évaluation :** par rapport au *débit attendu*. Par défaut 1 Gbit/s ; sinon une valeur fixe de 10 Mbit/s à 40 Gbit/s ou automatiquement via la carte réseau utilisée pour joindre la cible. Les valeurs nettes s'appliquent : 1 Gbit/s ≈ 950 Mbit/s de données utiles TCP. Le débit attendu peut être modifié à tout moment – aussi pendant ou après la mesure – et l'évaluation s'actualise immédiatement.
 - **Remarques automatiques :** p. ex. forte asymétrie envoi/réception, nombreuses retransmissions TCP, perte de paquets, partage nettement plus lent que le réseau, carte plus lente que prévu, goulot d'étranglement à un débit standard inférieur.
 - **Profils :** Rapide, Standard, Approfondi ou Personnalisé. La durée estimée est affichée à l'avance.
 - **Export :** rapport HTML (un seul fichier avec diagramme intégré), diagramme PNG, CSV et résumé texte pour tickets/e-mails.

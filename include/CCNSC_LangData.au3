@@ -185,6 +185,7 @@ Func _LangData_de()
     $s &= "chart.adapter=Lokaler Adapter: %1" & @LF
     $s &= "chart.adapter.unknown=Lokaler Adapter: %1 (Geschwindigkeit unbekannt)" & @LF
     $s &= "chart.expected=Erwartet: %1 (%2, netto ≈ %3)" & @LF
+    $s &= "log.expected.changed=Erwartung geändert: %1 – Bewertung neu berechnet." & @LF
     $s &= "chart.share=Freigabe: %1" & @LF
     $s &= "chart.best=Bester Durchsatz" & @LF
     $s &= "chart.novalue=noch kein Durchsatzwert" & @LF
@@ -300,8 +301,9 @@ Func _LangData_de()
     $s &= "ui.lbl.profile=Profil:" & @LF
     $s &= "ui.tip.profile=Schnell / Standard / Gründlich legen Messdauer, Testdateigröße und Ping-Anzahl fest.\nBenutzerdefiniert verwendet die Werte von der Seite „Einstellungen“." & @LF
     $s &= "ui.lbl.expected=Erwartung:" & @LF
+    $s &= "ui.hint.expected=Jederzeit änderbar – auch während oder nach der Messung; die Bewertung wird sofort neu berechnet." & @LF
     $s &= "ui.exp.auto=Automatisch (lokaler Adapter)" & @LF
-    $s &= "ui.tip.expected=Bezugsgröße für die Bewertung (Standard: 1 Gbit/s).\nAutomatisch = Verbindungsgeschwindigkeit des Netzwerkadapters, über den das Ziel erreicht wird." & @LF
+    $s &= "ui.tip.expected=Bezugsgröße für die Bewertung (Standard: 1 Gbit/s).\nAutomatisch = Verbindungsgeschwindigkeit des Netzwerkadapters, über den das Ziel erreicht wird.\nKann jederzeit geändert werden – auch während oder nach einer Messung; die Bewertung wird sofort neu berechnet." & @LF
     $s &= "ui.grp.run=Ablauf" & @LF
     $s &= "ui.btn.start=Messung starten" & @LF
     $s &= "ui.tip.start=Startet alle ausgewählten Messungen nacheinander." & @LF
@@ -708,6 +710,7 @@ Func _LangData_en()
     $s &= "chart.adapter=Local adapter: %1" & @LF
     $s &= "chart.adapter.unknown=Local adapter: %1 (speed unknown)" & @LF
     $s &= "chart.expected=Expected: %1 (%2, net ≈ %3)" & @LF
+    $s &= "log.expected.changed=Expected link changed: %1 – rating recalculated." & @LF
     $s &= "chart.share=Share: %1" & @LF
     $s &= "chart.best=Best throughput" & @LF
     $s &= "chart.novalue=no throughput value yet" & @LF
@@ -823,8 +826,9 @@ Func _LangData_en()
     $s &= "ui.lbl.profile=Profile:" & @LF
     $s &= "ui.tip.profile=Quick / Standard / Thorough set duration, test file size and ping count.\nCustom uses the values from the “Settings” page." & @LF
     $s &= "ui.lbl.expected=Expected link:" & @LF
+    $s &= "ui.hint.expected=Can be changed at any time – also during or after the measurement; the rating is recalculated immediately." & @LF
     $s &= "ui.exp.auto=Automatic (local adapter)" & @LF
-    $s &= "ui.tip.expected=Reference for the rating (default: 1 Gbit/s).\nAutomatic = link speed of the network adapter used to reach the target." & @LF
+    $s &= "ui.tip.expected=Reference for the rating (default: 1 Gbit/s).\nAutomatic = link speed of the network adapter used to reach the target.\nCan be changed at any time – also during or after a measurement; the rating is recalculated immediately." & @LF
     $s &= "ui.grp.run=Run" & @LF
     $s &= "ui.btn.start=Start measurement" & @LF
     $s &= "ui.tip.start=Runs all selected measurements one after another." & @LF
@@ -1231,6 +1235,7 @@ Func _LangData_es()
     $s &= "chart.adapter=Adaptador local: %1" & @LF
     $s &= "chart.adapter.unknown=Adaptador local: %1 (velocidad desconocida)" & @LF
     $s &= "chart.expected=Esperado: %1 (%2, neto ≈ %3)" & @LF
+    $s &= "log.expected.changed=Conexión esperada cambiada: %1 – valoración recalculada." & @LF
     $s &= "chart.share=Recurso compartido: %1" & @LF
     $s &= "chart.best=Mejor rendimiento" & @LF
     $s &= "chart.novalue=todavía no hay valor de rendimiento" & @LF
@@ -1346,8 +1351,9 @@ Func _LangData_es()
     $s &= "ui.lbl.profile=Perfil:" & @LF
     $s &= "ui.tip.profile=Rápido / Estándar / Exhaustivo definen la duración, el tamaño del archivo de prueba y el número de pings.\nPersonalizado usa los valores de la página «Ajustes»." & @LF
     $s &= "ui.lbl.expected=Esperado:" & @LF
+    $s &= "ui.hint.expected=Se puede cambiar en cualquier momento, también durante o después de la medición; la valoración se recalcula al instante." & @LF
     $s &= "ui.exp.auto=Automático (adaptador local)" & @LF
-    $s &= "ui.tip.expected=Referencia para la valoración (predeterminado: 1 Gbit/s).\nAutomático = velocidad de enlace del adaptador de red usado para llegar al destino." & @LF
+    $s &= "ui.tip.expected=Referencia para la valoración (predeterminado: 1 Gbit/s).\nAutomático = velocidad de enlace del adaptador de red usado para llegar al destino.\nSe puede cambiar en cualquier momento, también durante o después de una medición; la valoración se recalcula al instante." & @LF
     $s &= "ui.grp.run=Ejecución" & @LF
     $s &= "ui.btn.start=Iniciar medición" & @LF
     $s &= "ui.tip.start=Ejecuta todas las mediciones seleccionadas una tras otra." & @LF
@@ -1754,6 +1760,7 @@ Func _LangData_fr()
     $s &= "chart.adapter=Carte locale : %1" & @LF
     $s &= "chart.adapter.unknown=Carte locale : %1 (vitesse inconnue)" & @LF
     $s &= "chart.expected=Attendu : %1 (%2, net ≈ %3)" & @LF
+    $s &= "log.expected.changed=Débit attendu modifié : %1 – évaluation recalculée." & @LF
     $s &= "chart.share=Partage : %1" & @LF
     $s &= "chart.best=Meilleur débit" & @LF
     $s &= "chart.novalue=pas encore de valeur de débit" & @LF
@@ -1869,8 +1876,9 @@ Func _LangData_fr()
     $s &= "ui.lbl.profile=Profil :" & @LF
     $s &= "ui.tip.profile=Rapide / Standard / Approfondi définissent la durée, la taille du fichier de test et le nombre de pings.\nPersonnalisé utilise les valeurs de la page « Paramètres »." & @LF
     $s &= "ui.lbl.expected=Débit attendu :" & @LF
+    $s &= "ui.hint.expected=Modifiable à tout moment – aussi pendant ou après la mesure ; l'évaluation est recalculée immédiatement." & @LF
     $s &= "ui.exp.auto=Automatique (carte locale)" & @LF
-    $s &= "ui.tip.expected=Référence pour l'évaluation (par défaut : 1 Gbit/s).\nAutomatique = vitesse de liaison de la carte réseau utilisée pour joindre la cible." & @LF
+    $s &= "ui.tip.expected=Référence pour l'évaluation (par défaut : 1 Gbit/s).\nAutomatique = vitesse de liaison de la carte réseau utilisée pour joindre la cible.\nModifiable à tout moment – aussi pendant ou après une mesure ; l'évaluation est recalculée immédiatement." & @LF
     $s &= "ui.grp.run=Exécution" & @LF
     $s &= "ui.btn.start=Démarrer la mesure" & @LF
     $s &= "ui.tip.start=Exécute toutes les mesures sélectionnées l'une après l'autre." & @LF
@@ -2277,6 +2285,7 @@ Func _LangData_it()
     $s &= "chart.adapter=Scheda locale: %1" & @LF
     $s &= "chart.adapter.unknown=Scheda locale: %1 (velocità sconosciuta)" & @LF
     $s &= "chart.expected=Atteso: %1 (%2, netto ≈ %3)" & @LF
+    $s &= "log.expected.changed=Velocità attesa modificata: %1 – valutazione ricalcolata." & @LF
     $s &= "chart.share=Condivisione: %1" & @LF
     $s &= "chart.best=Miglior throughput" & @LF
     $s &= "chart.novalue=ancora nessun valore di throughput" & @LF
@@ -2392,8 +2401,9 @@ Func _LangData_it()
     $s &= "ui.lbl.profile=Profilo:" & @LF
     $s &= "ui.tip.profile=Rapido / Standard / Approfondito definiscono durata, dimensione del file di test e numero di ping.\nPersonalizzato usa i valori della pagina «Impostazioni»." & @LF
     $s &= "ui.lbl.expected=Velocità attesa:" & @LF
+    $s &= "ui.hint.expected=Modificabile in qualsiasi momento – anche durante o dopo la misurazione; la valutazione viene ricalcolata subito." & @LF
     $s &= "ui.exp.auto=Automatica (scheda locale)" & @LF
-    $s &= "ui.tip.expected=Riferimento per la valutazione (predefinito: 1 Gbit/s).\nAutomatica = velocità di collegamento della scheda di rete usata per raggiungere la destinazione." & @LF
+    $s &= "ui.tip.expected=Riferimento per la valutazione (predefinito: 1 Gbit/s).\nAutomatica = velocità di collegamento della scheda di rete usata per raggiungere la destinazione.\nModificabile in qualsiasi momento – anche durante o dopo una misurazione; la valutazione viene ricalcolata subito." & @LF
     $s &= "ui.grp.run=Esecuzione" & @LF
     $s &= "ui.btn.start=Avvia misurazione" & @LF
     $s &= "ui.tip.start=Esegue tutte le misurazioni selezionate una dopo l'altra." & @LF
@@ -2800,6 +2810,7 @@ Func _LangData_nl()
     $s &= "chart.adapter=Lokale adapter: %1" & @LF
     $s &= "chart.adapter.unknown=Lokale adapter: %1 (snelheid onbekend)" & @LF
     $s &= "chart.expected=Verwacht: %1 (%2, netto ≈ %3)" & @LF
+    $s &= "log.expected.changed=Verwachting gewijzigd: %1 – beoordeling opnieuw berekend." & @LF
     $s &= "chart.share=Share: %1" & @LF
     $s &= "chart.best=Beste doorvoer" & @LF
     $s &= "chart.novalue=nog geen doorvoerwaarde" & @LF
@@ -2915,8 +2926,9 @@ Func _LangData_nl()
     $s &= "ui.lbl.profile=Profiel:" & @LF
     $s &= "ui.tip.profile=Snel / Standaard / Grondig bepalen duur, grootte van het testbestand en aantal pings.\nAangepast gebruikt de waarden van de pagina „Instellingen”." & @LF
     $s &= "ui.lbl.expected=Verwachting:" & @LF
+    $s &= "ui.hint.expected=Altijd te wijzigen – ook tijdens of na de meting; de beoordeling wordt direct opnieuw berekend." & @LF
     $s &= "ui.exp.auto=Automatisch (lokale adapter)" & @LF
-    $s &= "ui.tip.expected=Referentie voor de beoordeling (standaard: 1 Gbit/s).\nAutomatisch = verbindingssnelheid van de netwerkadapter waarmee het doel wordt bereikt." & @LF
+    $s &= "ui.tip.expected=Referentie voor de beoordeling (standaard: 1 Gbit/s).\nAutomatisch = verbindingssnelheid van de netwerkadapter waarmee het doel wordt bereikt.\nAltijd te wijzigen – ook tijdens of na een meting; de beoordeling wordt direct opnieuw berekend." & @LF
     $s &= "ui.grp.run=Uitvoering" & @LF
     $s &= "ui.btn.start=Meting starten" & @LF
     $s &= "ui.tip.start=Voert alle geselecteerde metingen na elkaar uit." & @LF
@@ -3323,6 +3335,7 @@ Func _LangData_pl()
     $s &= "chart.adapter=Karta lokalna: %1" & @LF
     $s &= "chart.adapter.unknown=Karta lokalna: %1 (prędkość nieznana)" & @LF
     $s &= "chart.expected=Oczekiwane: %1 (%2, netto ≈ %3)" & @LF
+    $s &= "log.expected.changed=Zmieniono oczekiwane łącze: %1 – ocena przeliczona." & @LF
     $s &= "chart.share=Udział: %1" & @LF
     $s &= "chart.best=Najlepsza przepustowość" & @LF
     $s &= "chart.novalue=brak wartości przepustowości" & @LF
@@ -3438,8 +3451,9 @@ Func _LangData_pl()
     $s &= "ui.lbl.profile=Profil:" & @LF
     $s &= "ui.tip.profile=Szybki / Standardowy / Dokładny określają czas, rozmiar pliku testowego i liczbę pingów.\nWłasny używa wartości ze strony „Ustawienia”." & @LF
     $s &= "ui.lbl.expected=Oczekiwane łącze:" & @LF
+    $s &= "ui.hint.expected=Można zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana." & @LF
     $s &= "ui.exp.auto=Automatycznie (karta lokalna)" & @LF
-    $s &= "ui.tip.expected=Odniesienie dla oceny (domyślnie: 1 Gbit/s).\nAutomatycznie = prędkość łącza karty sieciowej, przez którą osiągany jest cel." & @LF
+    $s &= "ui.tip.expected=Odniesienie dla oceny (domyślnie: 1 Gbit/s).\nAutomatycznie = prędkość łącza karty sieciowej, przez którą osiągany jest cel.\nMożna zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana." & @LF
     $s &= "ui.grp.run=Przebieg" & @LF
     $s &= "ui.btn.start=Rozpocznij pomiar" & @LF
     $s &= "ui.tip.start=Wykonuje kolejno wszystkie wybrane pomiary." & @LF

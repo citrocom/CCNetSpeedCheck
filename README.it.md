@@ -17,7 +17,7 @@ CCNetSpeedCheck misura il throughput di rete con **iperf3** e la velocità di le
   - tachimetro con scala logaritmica (da 1 Mbit/s a 10 Gbit/s, fino a 100 Gbit/s se necessario o da impostazione)
   - grafico a barre di tutti i risultati con linee di riferimento per le velocità comuni
   - indicatore della connessione attesa
-- **Valutazione:** rispetto alla *velocità attesa*. Predefinita 1 Gbit/s; in alternativa un valore fisso da 10 Mbit/s a 40 Gbit/s o automaticamente tramite la scheda di rete usata per raggiungere la destinazione. Valgono i valori netti: 1 Gbit/s ≈ 950 Mbit/s di dati utili TCP.
+- **Valutazione:** rispetto alla *velocità attesa*. Predefinita 1 Gbit/s; in alternativa un valore fisso da 10 Mbit/s a 40 Gbit/s o automaticamente tramite la scheda di rete usata per raggiungere la destinazione. Valgono i valori netti: 1 Gbit/s ≈ 950 Mbit/s di dati utili TCP. La velocità attesa si può modificare in qualsiasi momento – anche durante o dopo la misurazione – e la valutazione si aggiorna subito.
 - **Note automatiche:** ad es. forte asimmetria upload/download, molte ritrasmissioni TCP, perdita di pacchetti, condivisione molto più lenta della rete, scheda più lenta del previsto, collo di bottiglia a una velocità standard inferiore.
 - **Profili:** Rapido, Standard, Approfondito o Personalizzato. La durata stimata viene mostrata in anticipo.
 - **Esportazione:** report HTML (un unico file con grafico incorporato), grafico PNG, CSV e riepilogo testuale per ticket/e-mail.

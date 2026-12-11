@@ -17,7 +17,7 @@ CCNetSpeedCheck mierzy przepustowość sieci za pomocą **iperf3** oraz prędko�
   - wskaźnik ze skalą logarytmiczną (od 1 Mbit/s do 10 Gbit/s, w razie potrzeby lub według ustawienia do 100 Gbit/s)
   - wykres słupkowy wszystkich wyników z liniami odniesienia dla typowych prędkości
   - znacznik oczekiwanego łącza
-- **Ocena:** względem *oczekiwanego łącza*. Domyślnie 1 Gbit/s; alternatywnie stała wartość od 10 Mbit/s do 40 Gbit/s lub automatycznie na podstawie karty sieciowej, przez którą osiągany jest cel. Obowiązują wartości netto: 1 Gbit/s ≈ 950 Mbit/s danych użytkowych TCP.
+- **Ocena:** względem *oczekiwanego łącza*. Domyślnie 1 Gbit/s; alternatywnie stała wartość od 10 Mbit/s do 40 Gbit/s lub automatycznie na podstawie karty sieciowej, przez którą osiągany jest cel. Obowiązują wartości netto: 1 Gbit/s ≈ 950 Mbit/s danych użytkowych TCP. Oczekiwane łącze można zmienić w dowolnej chwili – także w trakcie lub po pomiarze – a ocena od razu się aktualizuje.
 - **Automatyczne wskazówki:** np. silna asymetria wysyłania/pobierania, wiele retransmisji TCP, utrata pakietów, udział znacznie wolniejszy niż sieć, karta wolniejsza niż oczekiwano, wąskie gardło na niższej prędkości standardowej.
 - **Profile:** Szybki, Standardowy, Dokładny lub Własny. Szacowany czas trwania jest pokazywany z góry.
 - **Eksport:** raport HTML (jeden plik z osadzonym wykresem), wykres PNG, CSV i podsumowanie tekstowe do zgłoszeń/e-maili.

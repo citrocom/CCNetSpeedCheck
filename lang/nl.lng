@@ -176,6 +176,7 @@ chart.profile=Profiel: %1
 chart.adapter=Lokale adapter: %1
 chart.adapter.unknown=Lokale adapter: %1 (snelheid onbekend)
 chart.expected=Verwacht: %1 (%2, netto ≈ %3)
+log.expected.changed=Verwachting gewijzigd: %1 – beoordeling opnieuw berekend.
 chart.share=Share: %1
 chart.best=Beste doorvoer
 chart.novalue=nog geen doorvoerwaarde
@@ -293,8 +294,9 @@ ui.tip.ping=Verstuurt meerdere pings en bepaalt gem./min/max en het pakketverlie
 ui.lbl.profile=Profiel:
 ui.tip.profile=Snel / Standaard / Grondig bepalen duur, grootte van het testbestand en aantal pings.\nAangepast gebruikt de waarden van de pagina „Instellingen”.
 ui.lbl.expected=Verwachting:
+ui.hint.expected=Altijd te wijzigen – ook tijdens of na de meting; de beoordeling wordt direct opnieuw berekend.
 ui.exp.auto=Automatisch (lokale adapter)
-ui.tip.expected=Referentie voor de beoordeling (standaard: 1 Gbit/s).\nAutomatisch = verbindingssnelheid van de netwerkadapter waarmee het doel wordt bereikt.
+ui.tip.expected=Referentie voor de beoordeling (standaard: 1 Gbit/s).\nAutomatisch = verbindingssnelheid van de netwerkadapter waarmee het doel wordt bereikt.\nAltijd te wijzigen – ook tijdens of na een meting; de beoordeling wordt direct opnieuw berekend.
 ui.grp.run=Uitvoering
 ui.btn.start=Meting starten
 ui.tip.start=Voert alle geselecteerde metingen na elkaar uit.

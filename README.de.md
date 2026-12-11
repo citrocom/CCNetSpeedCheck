@@ -17,7 +17,7 @@ CCNetSpeedCheck misst den Netzwerkdurchsatz mit **iperf3** und die Lese-/Schreib
   - Tacho mit logarithmischer Skala (1 Mbit/s bis 10 Gbit/s, bei Bedarf oder per Einstellung bis 100 Gbit/s)
   - Balkendiagramm aller Messwerte mit Referenzlinien für die üblichen Geschwindigkeiten
   - Markierung der erwarteten Verbindung
-- **Bewertung:** gegen die *erwartete Verbindung*. Standard ist 1 Gbit/s; alternativ fest 10 Mbit/s bis 40 Gbit/s oder automatisch über den Netzwerkadapter, über den das Ziel erreicht wird. Es gelten Netto-Werte: 1 Gbit/s ≈ 950 Mbit/s TCP-Nutzdaten.
+- **Bewertung:** gegen die *erwartete Verbindung*. Standard ist 1 Gbit/s; alternativ fest 10 Mbit/s bis 40 Gbit/s oder automatisch über den Netzwerkadapter, über den das Ziel erreicht wird. Es gelten Netto-Werte: 1 Gbit/s ≈ 950 Mbit/s TCP-Nutzdaten. Die Erwartung lässt sich jederzeit ändern – auch während oder nach der Messung – die Bewertung passt sich sofort an.
 - **Automatische Hinweise:** z. B. starke Upload-/Download-Asymmetrie, viele TCP-Retransmits, Paketverlust, Freigabe deutlich langsamer als das Netz, Adapter langsamer als erwartet.
 - **Profile:** Schnell, Standard, Gründlich oder benutzerdefiniert. Die geschätzte Dauer wird vorab angezeigt.
 - **Export:** HTML-Bericht (eine Datei mit eingebettetem Diagramm), PNG-Grafik, CSV und Text-Zusammenfassung für Tickets/E-Mails.

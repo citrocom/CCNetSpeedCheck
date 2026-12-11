@@ -1,6 +1,6 @@
 # CCNetSpeedCheck – Handbuch
 
-Version 1.0.0 · © 2026 Markus Debus, CITRO Computer
+Version 1.1.0 · © 2026 Markus Debus, CITRO Computer
 
 🌐 [Deutsch](Handbuch.md) · [English](Manual.md) · [Français](Manual.fr.md) · [Español](Manual.es.md) · [Italiano](Manual.it.md) · [Polski](Manual.pl.md) · [Nederlands](Manual.nl.md)
 
@@ -113,7 +113,6 @@ netsh advfirewall firewall add rule name="iperf3 UDP" dir=in action=allow protoc
   | Benutzerdefiniert | Werte aus *Einstellungen* | | | |
 
   Alle anderen Parameter (Streams, Blockgrößen, Tests …) kommen immer aus den Einstellungen.
-- *Erwartung*: Bezugsgröße für die Bewertung, Standard **1 Gbit/s**. Wählbar sind 10 Mbit/s bis 40 Gbit/s oder *Automatisch*. *Automatisch* verwendet die Verbindungsgeschwindigkeit des lokalen Adapters, über den das Ziel erreicht wird. Ist sie nicht ermittelbar, wird geschätzt.
 
 Unter dem Profil stehen der Umfang und die **geschätzte Dauer**.
 
@@ -135,6 +134,7 @@ Schlägt die iperf3-Verbindung fehl, wird die zweite Richtung übersprungen. Kan
 
 ### 4.2 Die Grafik
 
+- **Erwartung (über dem Diagramm):** Bezugsgröße für die Bewertung, Standard **1 Gbit/s**. Wählbar sind 10 Mbit/s bis 40 Gbit/s oder *Automatisch*. *Automatisch* verwendet die Verbindungsgeschwindigkeit des lokalen Adapters, über den das Ziel erreicht wird. Ist sie nicht ermittelbar, wird geschätzt. Sie lässt sich jederzeit ändern – vor, während oder nach einer Messung, auch für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise und Exporte werden sofort neu berechnet.
 - **Kopf:** Ziel, IP-Adresse, Zeitpunkt, lokaler Adapter, erwartete Verbindung (mit Quelle) und Freigabe.
 - **Tacho:** bester Durchsatz der Messung. Netzwerkwerte haben Vorrang, ersatzweise gilt der beste sequenzielle Freigabewert. Die Skala ist logarithmisch (1 M … 10 G). Das blaue Dreieck markiert die erwartete Verbindung. Ohne Messwert steht die Nadel ausgegraut am Skalenanfang.
 - **Bewertung:**
@@ -376,7 +376,7 @@ Bei allen Problemen hilft das **Protokoll** mit den exakten Befehlszeilen. Diese
 
 ## 11. Kompilieren und Testen
 
-- **Kompilieren:** `CCNetSpeedCheck.au3` in SciTE öffnen und mit F7 bauen (AutoIt3Wrapper). Die Directives setzen Dateiversion, Produktversion, Beschreibung, Copyright, Sprache 1031 und die GitHub-Adresse in den Dateieigenschaften.
+- **Kompilieren:** `CCNetSpeedCheck.au3` in SciTE öffnen und mit F7 bauen (AutoIt3Wrapper). Die Directives setzen Dateiversion, Produktversion, Beschreibung, Copyright, Produktname, Firma und Sprache 1031 in den Dateieigenschaften.
   - Bei einer neuen Version `Res_Fileversion` und `Res_ProductVersion` **gemeinsam** hochzählen und `$CCNSC_VERSION_SRC` in `include\CCNSC_Globals.au3` anpassen.
   - `Res_Fileversion_AutoIncrement=y` würde nur die Dateiversion erhöhen; die Produktversion bliebe zurück.
 - **Sprachtexte:** Quelle sind die Dateien `lang\*.lng`. Nach Änderungen `AutoIt3.exe _genlang.au3` ausführen; das erzeugt `include\CCNSC_LangData.au3`, mit dem alle Sprachen in die EXE eingebettet werden. Der Selbsttest prüft jede Sprache auf fehlende Schlüssel und Platzhalter und meldet, wenn die eingebetteten Daten älter als die `.lng`-Dateien sind (dann `_genlang.au3` erneut ausführen).
