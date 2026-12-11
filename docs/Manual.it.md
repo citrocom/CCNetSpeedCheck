@@ -134,7 +134,7 @@ Se la connessione iperf3 fallisce, la seconda direzione viene saltata. Se il fil
 
 ### 4.2 Il grafico
 
-- **Velocità attesa (sopra il grafico):** riferimento per la valutazione, predefinita **1 Gbit/s**. Si può scegliere da 10 Mbit/s a 40 Gbit/s o *Automatico*. *Automatico* usa la velocità di collegamento della scheda locale tramite cui si raggiunge la destinazione. Se non può essere determinata, viene stimata. Si può modificare in qualsiasi momento – prima, durante o dopo una misurazione, anche per una misurazione caricata dalla cronologia. Valutazione, grafico, note ed esportazioni vengono ricalcolati subito.
+- **Velocità attesa (in alto a destra nell'intestazione del grafico):** riferimento per la valutazione, predefinita **1 Gbit/s**. Si può scegliere da 10 Mbit/s a 40 Gbit/s o *Automatico*. *Automatico* usa la velocità di collegamento della scheda locale tramite cui si raggiunge la destinazione. Se non può essere determinata, viene stimata. Si può modificare in qualsiasi momento – prima, durante o dopo una misurazione, anche per una misurazione caricata dalla cronologia. Valutazione, grafico, note ed esportazioni vengono ricalcolati subito.
 - **Intestazione:** destinazione, indirizzo IP, ora, scheda locale, connessione attesa (con la fonte) e condivisione.
 - **Tachimetro:** miglior throughput della misurazione. I valori di rete hanno la precedenza, altrimenti si usa il miglior valore sequenziale della condivisione. La scala è logaritmica (1 M … 10 G). Il triangolo blu indica la connessione attesa. Senza valore la lancetta resta grigia all'inizio della scala.
 - **Valutazione:**

@@ -23,6 +23,8 @@ Global $g_sChartFont = "Segoe UI"   ; first available of Segoe UI / Tahoma / Ari
 
 ; colours (ARGB)
 Global Const $CC_BG = 0xFFEEF2F7
+; width kept free at the top right of the header card for GUI controls (0 = none, e.g. exports)
+Global $g_iChartCtrlW = 0
 Global Const $CC_CARD = 0xFFFFFFFF
 Global Const $CC_SHADOW = 0x14000000
 Global Const $CC_TEXT = 0xFF1E2A36
@@ -115,7 +117,7 @@ Func _CD_Header($hG, $x, $y, $w, $h)
     Local $sHost = _RunGet("Host")
     Local $sTime = _RunGet("Time")
     If $sTime = "" Then
-        _CD_Text($hG, _T("chart.nodata.title"), $x + 16, $y + 8, $w - 32, 26, 18, $CC_TEXT, 1)
+        _CD_Text($hG, _T("chart.nodata.title"), $x + 16, $y + 8, $w - 32 - $g_iChartCtrlW, 26, 18, $CC_TEXT, 1)
         _CD_Text($hG, _T("chart.nodata.text"), _
                 $x + 16, $y + 34, $w - 32, 30, 11, $CC_MUTED, 0, 0, 0, False)
         Return
@@ -124,13 +126,20 @@ Func _CD_Header($hG, $x, $y, $w, $h)
     If $sHost = "" Then $sTitle = _T("chart.localtest")
     Local $sIP = _RunGet("IP")
     If $sIP <> "" And $sIP <> $sHost Then $sTitle &= "  (" & $sIP & ")"
-    _CD_Text($hG, $sTitle, $x + 16, $y + 6, $w - 250, 26, 17, $CC_TEXT, 1)
-    _CD_Text($hG, _FmtTime($sTime), $x + $w - 246, $y + 8, 230, 18, 12, $CC_MUTED, 0, 2)
     Local $sStatus = _RunGet("Status")
     Local $iStColor = $CC_MUTED
     If $sStatus = "canceled" Then $iStColor = $g_aRateColor[$RATE_WEAK]
     If $sStatus = "running" Then $iStColor = $CC_PRIMARY
-    _CD_Text($hG, _TF("chart.profile", _Run_ProfileText()) & " · " & _Run_StatusText(), $x + $w - 246, $y + 28, 230, 16, 10, $iStColor, 0, 2)
+    Local $sProf = _TF("chart.profile", _Run_ProfileText()) & " · " & _Run_StatusText()
+    If $g_iChartCtrlW > 0 Then
+        ; GUI controls at the top right: time, profile and status in one line below them
+        _CD_Text($hG, $sTitle, $x + 16, $y + 6, $w - 32 - $g_iChartCtrlW, 26, 17, $CC_TEXT, 1)
+        _CD_Text($hG, _FmtTime($sTime) & "  ·  " & $sProf, $x + $w - 336, $y + 33, 320, 16, 10, $iStColor, 0, 2)
+    Else
+        _CD_Text($hG, $sTitle, $x + 16, $y + 6, $w - 250, 26, 17, $CC_TEXT, 1)
+        _CD_Text($hG, _FmtTime($sTime), $x + $w - 246, $y + 8, 230, 18, 12, $CC_MUTED, 0, 2)
+        _CD_Text($hG, $sProf, $x + $w - 246, $y + 28, 230, 16, 10, $iStColor, 0, 2)
+    EndIf
 
     Local $sLine = ""
     Local $fLink = Number(_RunGet("LinkMbit", 0))
@@ -141,7 +150,7 @@ Func _CD_Header($hG, $x, $y, $w, $h)
     ElseIf $sLinkName <> "" Then
         $sLine = _TF("chart.adapter.unknown", $sLinkName)
     EndIf
-    _CD_Text($hG, $sLine, $x + 16, $y + 32, $w - 270, 16, 11, $CC_MUTED)
+    _CD_Text($hG, $sLine, $x + 16, $y + 32, ($g_iChartCtrlW > 0) ? $w - 360 : $w - 270, 16, 11, $CC_MUTED)
     Local $sLine2 = ""
     Local $fExp = _Rate_Expected()
     If $fExp > 0 Then $sLine2 = _TF("chart.expected", _FmtRate($fExp), _Rate_ExpSrcText(), _FmtRate($fExp * _Rate_Eff()))

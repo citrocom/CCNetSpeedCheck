@@ -134,7 +134,7 @@ Si falla la conexión iperf3, se omite el segundo sentido. Si no puede crearse e
 
 ### 4.2 El gráfico
 
-- **Esperado (encima del gráfico):** referencia para la valoración, por defecto **1 Gbit/s**. Puede elegir de 10 Mbit/s a 40 Gbit/s o *Automático*. *Automático* usa la velocidad de enlace del adaptador local por el que se llega al destino. Si no puede determinarse, se estima. Se puede cambiar en cualquier momento: antes, durante o después de una medición, también para una medición cargada del historial. La valoración, el gráfico, las indicaciones y las exportaciones se recalculan al instante.
+- **Esperado (arriba a la derecha en la cabecera del gráfico):** referencia para la valoración, por defecto **1 Gbit/s**. Puede elegir de 10 Mbit/s a 40 Gbit/s o *Automático*. *Automático* usa la velocidad de enlace del adaptador local por el que se llega al destino. Si no puede determinarse, se estima. Se puede cambiar en cualquier momento: antes, durante o después de una medición, también para una medición cargada del historial. La valoración, el gráfico, las indicaciones y las exportaciones se recalculan al instante.
 - **Cabecera:** destino, dirección IP, hora, adaptador local, conexión esperada (con su origen) y recurso compartido.
 - **Velocímetro:** mejor rendimiento de la medición. Los valores de red tienen prioridad; si no, se usa el mejor valor secuencial del recurso compartido. La escala es logarítmica (1 M … 10 G). El triángulo azul marca la conexión esperada. Sin valor, la aguja reposa en gris al inicio de la escala.
 - **Valoración:**

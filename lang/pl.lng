@@ -294,7 +294,6 @@ ui.tip.ping=Wysyła kilka pingów i wyznacza śr./min/maks oraz utratę pakietó
 ui.lbl.profile=Profil:
 ui.tip.profile=Szybki / Standardowy / Dokładny określają czas, rozmiar pliku testowego i liczbę pingów.\nWłasny używa wartości ze strony „Ustawienia”.
 ui.lbl.expected=Oczekiwane łącze:
-ui.hint.expected=Można zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana.
 ui.exp.auto=Automatycznie (karta lokalna)
 ui.tip.expected=Odniesienie dla oceny (domyślnie: 1 Gbit/s).\nAutomatycznie = prędkość łącza karty sieciowej, przez którą osiągany jest cel.\nMożna zmienić w dowolnej chwili – także w trakcie lub po pomiarze; ocena jest od razu przeliczana.
 ui.grp.run=Przebieg

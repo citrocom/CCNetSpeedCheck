@@ -295,7 +295,6 @@ ui.tip.ping=Sendet mehrere Pings und ermittelt Ø/min/max sowie den Paketverlust
 ui.lbl.profile=Profil:
 ui.tip.profile=Schnell / Standard / Gründlich legen Messdauer, Testdateigröße und Ping-Anzahl fest.\nBenutzerdefiniert verwendet die Werte von der Seite „Einstellungen“.
 ui.lbl.expected=Erwartung:
-ui.hint.expected=Jederzeit änderbar – auch während oder nach der Messung; die Bewertung wird sofort neu berechnet.
 ui.exp.auto=Automatisch (lokaler Adapter)
 ui.tip.expected=Bezugsgröße für die Bewertung (Standard: 1 Gbit/s).\nAutomatisch = Verbindungsgeschwindigkeit des Netzwerkadapters, über den das Ziel erreicht wird.\nKann jederzeit geändert werden – auch während oder nach einer Messung; die Bewertung wird sofort neu berechnet.
 ui.grp.run=Ablauf

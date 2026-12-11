@@ -80,12 +80,11 @@ Opt("GUICloseOnESC", 0)
 ; Layout
 ; ---------------------------------------------------------------------------
 Global Const $GUI_W = 1060, $GUI_H = 730
-; the chart sits below a strip with the expectation selection (y 94..122)
-Global Const $CHART_X = 410, $CHART_Y = 124, $CHART_W = 636, $CHART_H = 590
+Global Const $CHART_X = 410, $CHART_Y = 94, $CHART_W = 636, $CHART_H = 620
 Global Const $COLOR_HEAD = 0x1F4E79
 Global Const $COLOR_HINT = 0x6B7A89
 ; status text of the last finished measurement without the rating part (re-rated when the expectation changes)
-Global $g_sStatusBase = ""
+Global $g_sStatusBase = "", $idLblExp
 Global Const $g_sExpectedValues = "0|10|100|1000|2500|5000|7500|10000|40000"
 
 ; ---------------------------------------------------------------------------
@@ -147,6 +146,7 @@ Func _Main()
     Local $aAccel[1][2] = [["^a", $idSelectAll]]
     GUISetAccelerators($aAccel, $g_hGui)
     GUISetState(@SW_SHOW, $g_hGui)
+    _Gui_RedrawExpected()
     _Log(_TF("log.app.start", $CCNSC_NAME & " " & $g_sVersion, $g_sDataDir & ($g_bPortable ? " (" & _T("log.portable") & ")" : "")) & " – " & _TF("log.language", _Lang_Meta("Name", _Lang_Code())))
     _Log("iperf3: " & _Tool_Display(_Tool_IPerf()) & "  |  DiskSpd: " & _Tool_Display(_Tool_DiskSpd()))
     If $g_bCmdRun Then _Measure_Start()
@@ -184,6 +184,7 @@ Func _Main()
             Case $idTab
                 If GUICtrlRead($idTab) = 0 Then
                     _Gui_UpdateProfileInfo()
+                    _Gui_RedrawExpected()
                 EndIf
             ; --- settings ---
             Case $idBtnIperfBrowse
@@ -440,20 +441,25 @@ Func _Gui_CreateMeasureTab()
     _Lock($idBtnCsv)
     GUICtrlCreateGroup("", -99, -99, 1, 1)
 
-    ; --- expectation (above the chart) ---
+    ; --- chart ---
+    $idPicChart = GUICtrlCreatePic("", $CHART_X, $CHART_Y, $CHART_W, $CHART_H)
+
+    ; --- expectation: top right in the header card of the chart ---
     ; Not locked during a measurement: the expectation can be changed before, during and after a
     ; measurement (also for a run loaded from the history) – the rating is recalculated at once.
-    GUICtrlCreateLabel(_T("ui.lbl.expected"), $CHART_X + 10, 99, 132, 18, $SS_RIGHT)
-    $idCmbExpected = GUICtrlCreateCombo("", $CHART_X + 146, 95, 200, 24, BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
+    ; The chart leaves this area free ($g_iChartCtrlW).
+    Local $iCmbW = 170, $iCmbX = $CHART_X + $CHART_W - 22 - $iCmbW
+    $idLblExp = GUICtrlCreateLabel(_T("ui.lbl.expected"), $iCmbX - 134, 116, 128, 18, $SS_RIGHT)
+    GUICtrlSetBkColor($idLblExp, 0xFFFFFF)
+    GUICtrlSetColor($idLblExp, 0x6B7A89)
+    GUICtrlSetTip($idLblExp, _T("ui.tip.expected"))
+    $idCmbExpected = GUICtrlCreateCombo("", $iCmbX, 112, $iCmbW, 24, BitOR($CBS_DROPDOWNLIST, $WS_VSCROLL))
     GUICtrlSetData($idCmbExpected, _Gui_ExpectedItems())
     GUICtrlSetTip($idCmbExpected, _T("ui.tip.expected"))
     _Bind($idCmbExpected, "General.ExpectedLink", "combomap", $g_sExpectedValues)
-    Local $idExpHint = GUICtrlCreateLabel(_T("ui.hint.expected"), $CHART_X + 354, 94, $CHART_W - 364, 28)
-    GUICtrlSetColor($idExpHint, $COLOR_HINT)
-    GUICtrlSetFont($idExpHint, 8)
-
-    ; --- chart ---
-    $idPicChart = GUICtrlCreatePic("", $CHART_X, $CHART_Y, $CHART_W, $CHART_H)
+    ; on top of the chart picture (it is repainted over them in _Gui_RefreshChart)
+    GUICtrlSetState($idLblExp, $GUI_ONTOP)
+    GUICtrlSetState($idCmbExpected, $GUI_ONTOP)
 EndFunc   ;==>_Gui_CreateMeasureTab
 
 Func _Gui_CreateSettingsTab()
@@ -1006,13 +1012,23 @@ Func _Gui_ExpectedChanged()
 EndFunc   ;==>_Gui_ExpectedChanged
 
 Func _Gui_RefreshChart()
+    ; keep the area of the expectation selection free (only in the window, not in exports)
+    $g_iChartCtrlW = 300
     Local $hBmp = _Chart_Render($CHART_W, $CHART_H)
+    $g_iChartCtrlW = 0
     Local $hHBmp = _GDIPlus_BitmapCreateHBITMAPFromBitmap($hBmp)
     _GDIPlus_BitmapDispose($hBmp)
     _WinAPI_DeleteObject(GUICtrlSendMsg($idPicChart, $STM_SETIMAGE, $IMAGE_BITMAP, $hHBmp))
     Local $hCur = GUICtrlSendMsg($idPicChart, $STM_GETIMAGE, $IMAGE_BITMAP, 0)
     If $hCur <> $hHBmp Then _WinAPI_DeleteObject($hHBmp)
+    _Gui_RedrawExpected()
 EndFunc   ;==>_Gui_RefreshChart
+
+; The chart picture may have been painted over the expectation controls lying on it – repaint them
+Func _Gui_RedrawExpected()
+    _WinAPI_RedrawWindow(GUICtrlGetHandle($idLblExp), 0, 0, BitOR($RDW_INVALIDATE, $RDW_UPDATENOW))
+    _WinAPI_RedrawWindow(GUICtrlGetHandle($idCmbExpected), 0, 0, BitOR($RDW_INVALIDATE, $RDW_UPDATENOW, $RDW_FRAME))
+EndFunc   ;==>_Gui_RedrawExpected
 
 Func _Gui_AddRecentHost($sHost)
     If $sHost = "" Then Return

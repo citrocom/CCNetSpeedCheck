@@ -134,7 +134,7 @@ Mislukt de iperf3-verbinding, dan wordt de tweede richting overgeslagen. Kan het
 
 ### 4.2 De grafiek
 
-- **Verwachting (boven de grafiek):** referentie voor de beoordeling, standaard **1 Gbit/s**. U kunt 10 Mbit/s tot 40 Gbit/s of *Automatisch* kiezen. *Automatisch* gebruikt de verbindingssnelheid van de lokale adapter waarmee het doel wordt bereikt. Kan die niet worden bepaald, dan wordt ze geschat. Ze kan op elk moment worden gewijzigd – voor, tijdens of na een meting, ook voor een meting uit de geschiedenis. Beoordeling, grafiek, opmerkingen en exports worden direct opnieuw berekend.
+- **Verwachting (rechtsboven in de koptekst van de grafiek):** referentie voor de beoordeling, standaard **1 Gbit/s**. U kunt 10 Mbit/s tot 40 Gbit/s of *Automatisch* kiezen. *Automatisch* gebruikt de verbindingssnelheid van de lokale adapter waarmee het doel wordt bereikt. Kan die niet worden bepaald, dan wordt ze geschat. Ze kan op elk moment worden gewijzigd – voor, tijdens of na een meting, ook voor een meting uit de geschiedenis. Beoordeling, grafiek, opmerkingen en exports worden direct opnieuw berekend.
 - **Koptekst:** doel, IP-adres, tijd, lokale adapter, verwachte verbinding (met bron) en share.
 - **Snelheidsmeter:** beste doorvoer van de meting. Netwerkwaarden hebben voorrang, anders geldt de beste sequentiële sharewaarde. De schaal is logaritmisch (1 M … 10 G). De blauwe driehoek markeert de verwachte verbinding. Zonder waarde staat de naald grijs aan het begin van de schaal.
 - **Beoordeling:**

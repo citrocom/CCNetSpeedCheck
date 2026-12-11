@@ -294,7 +294,6 @@ ui.tip.ping=Envoie plusieurs pings et détermine moy./min/max ainsi que les pert
 ui.lbl.profile=Profil :
 ui.tip.profile=Rapide / Standard / Approfondi définissent la durée, la taille du fichier de test et le nombre de pings.\nPersonnalisé utilise les valeurs de la page « Paramètres ».
 ui.lbl.expected=Débit attendu :
-ui.hint.expected=Modifiable à tout moment – aussi pendant ou après la mesure ; l'évaluation est recalculée immédiatement.
 ui.exp.auto=Automatique (carte locale)
 ui.tip.expected=Référence pour l'évaluation (par défaut : 1 Gbit/s).\nAutomatique = vitesse de liaison de la carte réseau utilisée pour joindre la cible.\nModifiable à tout moment – aussi pendant ou après une mesure ; l'évaluation est recalculée immédiatement.
 ui.grp.run=Exécution

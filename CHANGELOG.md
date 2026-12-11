@@ -6,7 +6,7 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 ## [1.1.0] – 2026-12-11
 
 ### Geändert
-- Die Auswahl **Erwartung** sitzt jetzt über dem Diagramm und lässt sich jederzeit ändern – vor, während und nach einer Messung sowie für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise, Statuszeile und Exporte werden sofort neu berechnet; die Änderung wird im Protokoll vermerkt.
+- Die Auswahl **Erwartung** sitzt jetzt oben rechts im Kopf des Diagramms (neben „Noch keine Messung“ bzw. dem Ziel) und lässt sich jederzeit ändern – vor, während und nach einer Messung sowie für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise, Statuszeile und Exporte werden sofort neu berechnet; die Änderung wird im Protokoll vermerkt.
 - Aus dem Verlauf geladene Messungen werden mit der aktuell gewählten Erwartung bewertet.
 - Directive `Res_Comment` entfernt (der Explorer zeigt „Kommentare“ bei EXE-Dateien nicht an).
 

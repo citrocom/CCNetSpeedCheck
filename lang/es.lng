@@ -294,7 +294,6 @@ ui.tip.ping=Envía varios pings y determina media/mín/máx y la pérdida de paq
 ui.lbl.profile=Perfil:
 ui.tip.profile=Rápido / Estándar / Exhaustivo definen la duración, el tamaño del archivo de prueba y el número de pings.\nPersonalizado usa los valores de la página «Ajustes».
 ui.lbl.expected=Esperado:
-ui.hint.expected=Se puede cambiar en cualquier momento, también durante o después de la medición; la valoración se recalcula al instante.
 ui.exp.auto=Automático (adaptador local)
 ui.tip.expected=Referencia para la valoración (predeterminado: 1 Gbit/s).\nAutomático = velocidad de enlace del adaptador de red usado para llegar al destino.\nSe puede cambiar en cualquier momento, también durante o después de una medición; la valoración se recalcula al instante.
 ui.grp.run=Ejecución

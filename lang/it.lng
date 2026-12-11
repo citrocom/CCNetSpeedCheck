@@ -294,7 +294,6 @@ ui.tip.ping=Invia diversi ping e determina media/min/max e la perdita di pacchet
 ui.lbl.profile=Profilo:
 ui.tip.profile=Rapido / Standard / Approfondito definiscono durata, dimensione del file di test e numero di ping.\nPersonalizzato usa i valori della pagina «Impostazioni».
 ui.lbl.expected=Velocità attesa:
-ui.hint.expected=Modificabile in qualsiasi momento – anche durante o dopo la misurazione; la valutazione viene ricalcolata subito.
 ui.exp.auto=Automatica (scheda locale)
 ui.tip.expected=Riferimento per la valutazione (predefinito: 1 Gbit/s).\nAutomatica = velocità di collegamento della scheda di rete usata per raggiungere la destinazione.\nModificabile in qualsiasi momento – anche durante o dopo una misurazione; la valutazione viene ricalcolata subito.
 ui.grp.run=Esecuzione

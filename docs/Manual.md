@@ -134,7 +134,7 @@ If the iperf3 connection fails, the second direction is skipped. If the test fil
 
 ### 4.2 The chart
 
-- **Expected link (above the chart):** reference for the rating, default **1 Gbit/s**. You can choose 10 Mbit/s to 40 Gbit/s or *Automatic*. *Automatic* uses the link speed of the local adapter through which the target is reached. If it cannot be determined, it is estimated. It can be changed at any time – before, during or after a measurement, also for a measurement loaded from the history. Rating, chart, notes and exports are recalculated immediately.
+- **Expected link (top right in the chart header):** reference for the rating, default **1 Gbit/s**. You can choose 10 Mbit/s to 40 Gbit/s or *Automatic*. *Automatic* uses the link speed of the local adapter through which the target is reached. If it cannot be determined, it is estimated. It can be changed at any time – before, during or after a measurement, also for a measurement loaded from the history. Rating, chart, notes and exports are recalculated immediately.
 - **Header:** target, IP address, time, local adapter, expected link (with source) and share.
 - **Gauge:** best throughput of the measurement. Network values take precedence, otherwise the best sequential share value is used. The scale is logarithmic (1 M … 10 G). The blue triangle marks the expected link. Without a value the needle rests greyed out at the start of the scale.
 - **Rating:**

@@ -295,7 +295,6 @@ ui.tip.ping=Sends several pings and determines avg/min/max and packet loss.
 ui.lbl.profile=Profile:
 ui.tip.profile=Quick / Standard / Thorough set duration, test file size and ping count.\nCustom uses the values from the “Settings” page.
 ui.lbl.expected=Expected link:
-ui.hint.expected=Can be changed at any time – also during or after the measurement; the rating is recalculated immediately.
 ui.exp.auto=Automatic (local adapter)
 ui.tip.expected=Reference for the rating (default: 1 Gbit/s).\nAutomatic = link speed of the network adapter used to reach the target.\nCan be changed at any time – also during or after a measurement; the rating is recalculated immediately.
 ui.grp.run=Run

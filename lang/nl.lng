@@ -294,7 +294,6 @@ ui.tip.ping=Verstuurt meerdere pings en bepaalt gem./min/max en het pakketverlie
 ui.lbl.profile=Profiel:
 ui.tip.profile=Snel / Standaard / Grondig bepalen duur, grootte van het testbestand en aantal pings.\nAangepast gebruikt de waarden van de pagina „Instellingen”.
 ui.lbl.expected=Verwachting:
-ui.hint.expected=Altijd te wijzigen – ook tijdens of na de meting; de beoordeling wordt direct opnieuw berekend.
 ui.exp.auto=Automatisch (lokale adapter)
 ui.tip.expected=Referentie voor de beoordeling (standaard: 1 Gbit/s).\nAutomatisch = verbindingssnelheid van de netwerkadapter waarmee het doel wordt bereikt.\nAltijd te wijzigen – ook tijdens of na een meting; de beoordeling wordt direct opnieuw berekend.
 ui.grp.run=Uitvoering

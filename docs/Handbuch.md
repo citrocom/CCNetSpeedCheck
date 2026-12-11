@@ -134,7 +134,7 @@ Schlägt die iperf3-Verbindung fehl, wird die zweite Richtung übersprungen. Kan
 
 ### 4.2 Die Grafik
 
-- **Erwartung (über dem Diagramm):** Bezugsgröße für die Bewertung, Standard **1 Gbit/s**. Wählbar sind 10 Mbit/s bis 40 Gbit/s oder *Automatisch*. *Automatisch* verwendet die Verbindungsgeschwindigkeit des lokalen Adapters, über den das Ziel erreicht wird. Ist sie nicht ermittelbar, wird geschätzt. Sie lässt sich jederzeit ändern – vor, während oder nach einer Messung, auch für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise und Exporte werden sofort neu berechnet.
+- **Erwartung (oben rechts im Kopf des Diagramms):** Bezugsgröße für die Bewertung, Standard **1 Gbit/s**. Wählbar sind 10 Mbit/s bis 40 Gbit/s oder *Automatisch*. *Automatisch* verwendet die Verbindungsgeschwindigkeit des lokalen Adapters, über den das Ziel erreicht wird. Ist sie nicht ermittelbar, wird geschätzt. Sie lässt sich jederzeit ändern – vor, während oder nach einer Messung, auch für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise und Exporte werden sofort neu berechnet.
 - **Kopf:** Ziel, IP-Adresse, Zeitpunkt, lokaler Adapter, erwartete Verbindung (mit Quelle) und Freigabe.
 - **Tacho:** bester Durchsatz der Messung. Netzwerkwerte haben Vorrang, ersatzweise gilt der beste sequenzielle Freigabewert. Die Skala ist logarithmisch (1 M … 10 G). Das blaue Dreieck markiert die erwartete Verbindung. Ohne Messwert steht die Nadel ausgegraut am Skalenanfang.
 - **Bewertung:**

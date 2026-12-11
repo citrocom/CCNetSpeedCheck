@@ -134,7 +134,7 @@ Si la connexion iperf3 échoue, le second sens est ignoré. Si le fichier de tes
 
 ### 4.2 Le diagramme
 
-- **Débit attendu (au-dessus du diagramme):** référence pour l'évaluation, par défaut **1 Gbit/s**. Vous pouvez choisir de 10 Mbit/s à 40 Gbit/s ou *Automatique*. *Automatique* utilise la vitesse de liaison de l'adaptateur local par lequel la cible est jointe. Si elle ne peut pas être déterminée, elle est estimée. Il peut être modifié à tout moment – avant, pendant ou après une mesure, y compris pour une mesure chargée depuis l'historique. L'évaluation, le diagramme, les remarques et les exports sont recalculés immédiatement.
+- **Débit attendu (en haut à droite de l'en-tête du diagramme):** référence pour l'évaluation, par défaut **1 Gbit/s**. Vous pouvez choisir de 10 Mbit/s à 40 Gbit/s ou *Automatique*. *Automatique* utilise la vitesse de liaison de l'adaptateur local par lequel la cible est jointe. Si elle ne peut pas être déterminée, elle est estimée. Il peut être modifié à tout moment – avant, pendant ou après une mesure, y compris pour une mesure chargée depuis l'historique. L'évaluation, le diagramme, les remarques et les exports sont recalculés immédiatement.
 - **En-tête :** cible, adresse IP, heure, adaptateur local, débit attendu (avec sa source) et partage.
 - **Jauge :** meilleur débit de la mesure. Les valeurs réseau sont prioritaires, sinon la meilleure valeur séquentielle du partage est utilisée. L'échelle est logarithmique (1 M … 10 G). Le triangle bleu marque le débit attendu. Sans valeur, l'aiguille repose grisée au début de l'échelle.
 - **Évaluation :**

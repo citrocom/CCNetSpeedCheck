@@ -134,7 +134,7 @@ Jeśli połączenie iperf3 się nie powiedzie, drugi kierunek jest pomijany. Je�
 
 ### 4.2 Wykres
 
-- **Oczekiwane łącze (nad wykresem):** punkt odniesienia dla oceny, domyślnie **1 Gbit/s**. Można wybrać od 10 Mbit/s do 40 Gbit/s lub *Automatycznie*. *Automatycznie* używa prędkości łącza lokalnej karty, przez którą osiągany jest cel. Jeśli nie można jej ustalić, jest szacowana. Można je zmienić w dowolnej chwili – przed pomiarem, w jego trakcie lub po nim, także dla pomiaru wczytanego z historii. Ocena, wykres, wskazówki i eksporty są od razu przeliczane.
+- **Oczekiwane łącze (w prawym górnym rogu nagłówka wykresu):** punkt odniesienia dla oceny, domyślnie **1 Gbit/s**. Można wybrać od 10 Mbit/s do 40 Gbit/s lub *Automatycznie*. *Automatycznie* używa prędkości łącza lokalnej karty, przez którą osiągany jest cel. Jeśli nie można jej ustalić, jest szacowana. Można je zmienić w dowolnej chwili – przed pomiarem, w jego trakcie lub po nim, także dla pomiaru wczytanego z historii. Ocena, wykres, wskazówki i eksporty są od razu przeliczane.
 - **Nagłówek:** cel, adres IP, czas, lokalna karta, oczekiwane łącze (ze źródłem) i udział.
 - **Wskaźnik:** najlepsza przepustowość pomiaru. Wartości sieciowe mają pierwszeństwo, w przeciwnym razie używana jest najlepsza wartość sekwencyjna udziału. Skala jest logarytmiczna (1 M … 10 G). Niebieski trójkąt oznacza oczekiwane łącze. Bez wartości wskazówka spoczywa wyszarzona na początku skali.
 - **Ocena:**
