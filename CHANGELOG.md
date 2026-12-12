@@ -3,7 +3,7 @@
 Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
-## [1.1.0] – 2026-12-11
+## [1.1.0] – 2026-12-12
 
 ### Geändert
 - Die Auswahl **Erwartung** sitzt jetzt oben rechts im Kopf des Diagramms (neben „Noch keine Messung“ bzw. dem Ziel) und lässt sich jederzeit ändern – vor, während und nach einer Messung sowie für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise, Statuszeile und Exporte werden sofort neu berechnet; die Änderung wird im Protokoll vermerkt.
