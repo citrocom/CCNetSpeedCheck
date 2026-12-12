@@ -376,7 +376,7 @@ Bij alle problemen helpt het **logboek** met de exacte opdrachtregels. Die kunne
 
 ## 11. Compileren en testen
 
-- **Compileren:** open `CCNetSpeedCheck.au3` in SciTE en compileer met F7 (AutoIt3Wrapper). De directives stellen bestandsversie, productversie, beschrijving, copyright, productnaam, bedrijf en taal 1031 in de bestandseigenschappen in.
+- **Compileren:** open `CCNetSpeedCheck.au3` in SciTE en compileer met F7 (AutoIt3Wrapper). De directives stellen bestandsversie, productversie, beschrijving, copyright, productnaam, bedrijf en taal 1033 in de bestandseigenschappen in.
   - Verhoog voor een nieuwe versie `Res_Fileversion` en `Res_ProductVersion` **samen** en pas `$CCNSC_VERSION_SRC` in `include\CCNSC_Globals.au3` aan.
   - `Res_Fileversion_AutoIncrement=y` zou alleen de bestandsversie verhogen; de productversie zou achterblijven.
 - **Taalteksten:** de bron zijn de bestanden `lang\*.lng`. Voer na wijzigingen `AutoIt3.exe _genlang.au3` uit; dat genereert `include\CCNSC_LangData.au3`, waarmee alle talen in de EXE worden ingesloten. De zelftest controleert elke taal op ontbrekende sleutels en plaatsaanduidingen en meldt als de ingesloten gegevens ouder zijn dan de `.lng`-bestanden (voer dan `_genlang.au3` opnieuw uit).

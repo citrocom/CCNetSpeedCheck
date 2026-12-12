@@ -6,11 +6,11 @@
 #AutoIt3Wrapper_UseX64=n
 #AutoIt3Wrapper_Res_Fileversion=1.1.0.0
 #AutoIt3Wrapper_Res_ProductVersion=1.1.0.0
-#AutoIt3Wrapper_Res_Description=CCNetSpeedCheck - Netzwerk- und Freigabe-Geschwindigkeitstest mit iperf3 und DiskSpd
+#AutoIt3Wrapper_Res_Description=CCNetSpeedCheck - Network and share speed test with iperf3 and DiskSpd
 #AutoIt3Wrapper_Res_ProductName=CCNetSpeedCheck
 #AutoIt3Wrapper_Res_CompanyName=CITRO Computer
 #AutoIt3Wrapper_Res_LegalCopyright=(c) 2026 Markus Debus, CITRO Computer
-#AutoIt3Wrapper_Res_Language=1031
+#AutoIt3Wrapper_Res_Language=1033
 #AutoIt3Wrapper_Res_Fileversion_AutoIncrement=n
 #AutoIt3Wrapper_Run_Au3Check=y
 #AutoIt3Wrapper_Au3Check_Parameters=-d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7
@@ -20,7 +20,7 @@
 ;     in include\CCNSC_Globals.au3 (used when the script runs uncompiled).
 ;   * Res_Fileversion_AutoIncrement=y would only raise the file version – the product version
 ;     would then fall behind. Therefore deliberately "n" and maintained manually.
-;   * Res_Language=1031 (primary language German); the user interface is multilingual
+;   * Res_Language=1033 (primary language English, like the default README); the user interface is multilingual
 ;     (de, en, fr, es, it, pl, nl – embedded; further languages via lang\*.lng).
 
 ; SPDX-License-Identifier: GPL-3.0-or-later

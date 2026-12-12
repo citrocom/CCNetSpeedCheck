@@ -2,9 +2,9 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Copyright (C) 2026 Markus Debus, CITRO Computer
 ;
-; AUTOMATISCH ERZEUGT von _genlang.au3 aus lang\*.lng – nicht von Hand bearbeiten!
+; GENERATED AUTOMATICALLY by _genlang.au3 from lang\*.lng – do not edit by hand!
 
-; Liefert die Texte aller eingebetteten Sprachen (ein Eintrag je Sprache)
+; Returns the texts of all embedded languages (one entry per language)
 Func _LangData_All()
     Local $a[7]
     $a[0] = _LangData_de()

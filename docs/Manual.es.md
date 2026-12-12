@@ -376,7 +376,7 @@ Para cualquier problema ayuda el **registro** con las líneas de comandos exacta
 
 ## 11. Compilación y pruebas
 
-- **Compilar:** abra `CCNetSpeedCheck.au3` en SciTE y compile con F7 (AutoIt3Wrapper). Las directivas establecen versión de archivo, versión de producto, descripción, copyright, nombre del producto, empresa e idioma 1031 en las propiedades del archivo.
+- **Compilar:** abra `CCNetSpeedCheck.au3` en SciTE y compile con F7 (AutoIt3Wrapper). Las directivas establecen versión de archivo, versión de producto, descripción, copyright, nombre del producto, empresa e idioma 1033 en las propiedades del archivo.
   - Para una nueva versión, aumente `Res_Fileversion` y `Res_ProductVersion` **juntos** y ajuste `$CCNSC_VERSION_SRC` en `include\CCNSC_Globals.au3`.
   - `Res_Fileversion_AutoIncrement=y` solo aumentaría la versión de archivo; la versión de producto se quedaría atrás.
 - **Textos de idioma:** la fuente son los archivos `lang\*.lng`. Tras modificarlos, ejecute `AutoIt3.exe _genlang.au3`; genera `include\CCNSC_LangData.au3`, que integra todos los idiomas en el EXE. La autoprueba comprueba en cada idioma las claves que faltan y los marcadores de posición, y avisa si los datos integrados son más antiguos que los archivos `.lng` (entonces vuelva a ejecutar `_genlang.au3`).

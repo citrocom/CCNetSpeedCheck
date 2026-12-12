@@ -19,7 +19,7 @@ Opt("MustDeclareVars", 1)
 Global $g_sDir = @ScriptDir & "\lang\"
 Global $g_aFiles = _FileListToArray($g_sDir, "*.lng", $FLTA_FILES)
 If Not IsArray($g_aFiles) Then
-    ConsoleWriteError("Keine Sprachdateien in " & $g_sDir & @CRLF)
+    ConsoleWriteError("No language files in " & $g_sDir & @CRLF)
     Exit 1
 EndIf
 
@@ -36,8 +36,8 @@ Global $g_sOut = "#include-once" & @CRLF & _
         "; SPDX-License-Identifier: GPL-3.0-or-later" & @CRLF & _
         "; Copyright (C) 2026 Markus Debus, CITRO Computer" & @CRLF & _
         ";" & @CRLF & _
-        "; AUTOMATISCH ERZEUGT von _genlang.au3 aus lang\*.lng – nicht von Hand bearbeiten!" & @CRLF & @CRLF & _
-        "; Liefert die Texte aller eingebetteten Sprachen (ein Eintrag je Sprache)" & @CRLF & _
+        "; GENERATED AUTOMATICALLY by _genlang.au3 from lang\*.lng – do not edit by hand!" & @CRLF & @CRLF & _
+        "; Returns the texts of all embedded languages (one entry per language)" & @CRLF & _
         "Func _LangData_All()" & @CRLF & _
         "    Local $a[" & UBound($g_aCodes) & "]" & @CRLF
 For $i = 0 To UBound($g_aCodes) - 1
@@ -49,7 +49,7 @@ For $i = 0 To UBound($g_aCodes) - 1
     Global $sFile = $g_sDir & $g_aCodes[$i] & ".lng"
     Global $hF = FileOpen($sFile, $FO_READ + $FO_UTF8)
     If $hF = -1 Then
-        ConsoleWriteError("Datei fehlt: " & $sFile & @CRLF)
+        ConsoleWriteError("File missing: " & $sFile & @CRLF)
         Exit 1
     EndIf
     Global $aL = StringSplit(StringStripCR(FileRead($hF)), @LF)
@@ -64,24 +64,24 @@ For $i = 0 To UBound($g_aCodes) - 1
         $iCount += 1
     Next
     $g_sOut &= "    Return $s" & @CRLF & "EndFunc   ;==>_LangData_" & $g_aCodes[$i] & @CRLF & @CRLF
-    ConsoleWrite($g_aCodes[$i] & ": " & $iCount & " Einträge" & @CRLF)
+    ConsoleWrite($g_aCodes[$i] & ": " & $iCount & " entries" & @CRLF)
 Next
 
 Global $hOut = FileOpen(@ScriptDir & "\include\CCNSC_LangData.au3", $FO_OVERWRITE + $FO_UTF8)
 If $hOut = -1 Then
-    ConsoleWriteError("include\CCNSC_LangData.au3 kann nicht geschrieben werden." & @CRLF)
+    ConsoleWriteError("include\CCNSC_LangData.au3 cannot be written." & @CRLF)
     Exit 1
 EndIf
 FileWrite($hOut, $g_sOut)
 FileClose($hOut)
-ConsoleWrite("include\CCNSC_LangData.au3 erzeugt (" & UBound($g_aCodes) & " Sprachen)." & @CRLF)
+ConsoleWrite("include\CCNSC_LangData.au3 generated (" & UBound($g_aCodes) & " languages)." & @CRLF)
 Exit 0
 
 ; take the language code once (valid: e.g. de, fr, pt_br – it becomes part of a function name)
 Func _AddCode($sCode)
     $sCode = StringLower($sCode)
     If Not StringRegExp($sCode, '^[a-z]{2,3}(_[a-z0-9]{2,8})?$') Then
-        ConsoleWrite("Übersprungen (kein gültiger Sprachcode): " & $sCode & @CRLF)
+        ConsoleWrite("Skipped (no valid language code): " & $sCode & @CRLF)
         Return
     EndIf
     For $c In $g_aCodes

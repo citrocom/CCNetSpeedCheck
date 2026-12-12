@@ -9,6 +9,8 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 - Die Auswahl **Erwartung** sitzt jetzt oben rechts im Kopf des Diagramms (neben „Noch keine Messung“ bzw. dem Ziel) und lässt sich jederzeit ändern – vor, während und nach einer Messung sowie für eine aus dem Verlauf geladene Messung. Bewertung, Diagramm, Hinweise, Statuszeile und Exporte werden sofort neu berechnet; die Änderung wird im Protokoll vermerkt.
 - Aus dem Verlauf geladene Messungen werden mit der aktuell gewählten Erwartung bewertet.
 - Directive `Res_Comment` entfernt (der Explorer zeigt „Kommentare“ bei EXE-Dateien nicht an).
+- Versionsinformationen der EXE auf Englisch (Beschreibung „Network and share speed test with iperf3 and DiskSpd“, Sprache 1033).
+- Ausgaben von `_release.au3`, `_genlang.au3` und dem Selbsttest auf Englisch.
 
 ## [1.0.0] – 2026-12-06
 

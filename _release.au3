@@ -32,7 +32,6 @@
 ;   /out=<folder>   target folder instead of release\
 ;
 ; Exit codes: 0 = OK, 1 = error, 2 = warnings (packages created, but please check the output)
-; The console output of this developer script is German.
 
 #include <FileConstants.au3>
 #include <MsgBoxConstants.au3>
@@ -56,44 +55,44 @@ _ParseArgs()
 ; --- version from the directives -----------------------------------------------------------------
 Global $g_sFileVer = _Directive("Res_Fileversion")
 Global $g_sProdVer = _Directive("Res_ProductVersion")
-If $g_sFileVer = "" Then _Fail("#AutoIt3Wrapper_Res_Fileversion nicht gefunden in " & $SRC)
-If $g_sFileVer <> $g_sProdVer Then _Warn("Res_Fileversion (" & $g_sFileVer & ") und Res_ProductVersion (" & $g_sProdVer & ") unterscheiden sich.")
+If $g_sFileVer = "" Then _Fail("#AutoIt3Wrapper_Res_Fileversion not found in " & $SRC)
+If $g_sFileVer <> $g_sProdVer Then _Warn("Res_Fileversion (" & $g_sFileVer & ") and Res_ProductVersion (" & $g_sProdVer & ") differ.")
 Global $g_sVer = _ShortVersion($g_sFileVer)
 Global $g_sGlobVer = _ReadConst(@ScriptDir & "\include\CCNSC_Globals.au3", "CCNSC_VERSION_SRC")
-If $g_sGlobVer <> "" And $g_sGlobVer <> $g_sVer Then _Warn("$CCNSC_VERSION_SRC (" & $g_sGlobVer & ") passt nicht zur Dateiversion (" & $g_sVer & ").")
-If Not StringInStr(FileRead(@ScriptDir & "\CHANGELOG.md"), "[" & $g_sVer & "]") Then _Warn("CHANGELOG.md enthält keinen Abschnitt [" & $g_sVer & "].")
+If $g_sGlobVer <> "" And $g_sGlobVer <> $g_sVer Then _Warn("$CCNSC_VERSION_SRC (" & $g_sGlobVer & ") does not match the file version (" & $g_sVer & ").")
+If Not StringInStr(FileRead(@ScriptDir & "\CHANGELOG.md"), "[" & $g_sVer & "]") Then _Warn("CHANGELOG.md has no section [" & $g_sVer & "].")
 
 Global $g_sOut = $g_sOutRoot & "\" & $g_sVer
 Global $g_sStage = $g_sOut & "\staging"
-_Head($APP & " " & $g_sVer & " – Release nach " & $g_sOut)
+_Head($APP & " " & $g_sVer & " – release to " & $g_sOut)
 
 ; --- 1. language data -----------------------------------------------------------------------------
-_Head("1. Sprachdaten erzeugen")
-If _RunAu3(@ScriptDir & "\_genlang.au3") <> 0 Then _Fail("_genlang.au3 fehlgeschlagen.")
+_Head("1. Generate language data")
+If _RunAu3(@ScriptDir & "\_genlang.au3") <> 0 Then _Fail("_genlang.au3 failed.")
 
 ; --- 2. check ------------------------------------------------------------------------------------
 If $g_bTests Then
-    _Head("2. Au3Check und Tests")
+    _Head("2. Au3Check and tests")
     Global $sChk = _FindAutoItFile("Au3Check.exe")
     If $sChk = "" Then
-        _Warn("Au3Check.exe nicht gefunden – Syntaxprüfung übersprungen.")
+        _Warn("Au3Check.exe not found – syntax check skipped.")
     Else
         Global $aChk[2] = [$SRC, @ScriptDir & "\tests\CCNSC_Tests.au3"]
         For $i = 0 To 1
             Global $sChkOut = _RunCapture('"' & $sChk & '" -q -d -w 1 -w 2 -w 3 -w 4 -w 5 -w 6 -w 7 "' & $aChk[$i] & '"')
             Global $iChk = @extended
             _Out("   " & StringRegExpReplace($aChk[$i], '^.*\\', '') & ": " & ($iChk = 0 ? "OK" : @CRLF & $sChkOut))
-            If $iChk <> 0 Then _Fail("Au3Check meldet Fehler/Warnungen in " & $aChk[$i])
+            If $iChk <> 0 Then _Fail("Au3Check reports errors/warnings in " & $aChk[$i])
         Next
     EndIf
-    If _RunAu3(@ScriptDir & "\tests\CCNSC_Tests.au3", "", "ERGEBNIS|FEHLER") <> 0 Then _Fail("Tests fehlgeschlagen – siehe tests\output\test_result.txt")
-    _Out("   Tests bestanden.")
+    If _RunAu3(@ScriptDir & "\tests\CCNSC_Tests.au3", "", "RESULT|FAILED") <> 0 Then _Fail("Tests failed – see tests\output\test_result.txt")
+    _Out("   Tests passed.")
 EndIf
 
 ; --- 3. compile --------------------------------------------------------------------------------
 Global $g_sExe = @ScriptDir & "\" & $APP & ".exe"
 If $g_bCompile Then
-    _Head("3. Kompilieren")
+    _Head("3. Compile")
     FileDelete($g_sExe)
     Global $sWrapper = _FindAutoItFile("SciTE\AutoIt3Wrapper\AutoIt3Wrapper.au3")
     If $sWrapper <> "" Then
@@ -101,46 +100,46 @@ If $g_bCompile Then
         _RunAu3($sWrapper, '/NoStatus /in "' & $SRC & '"')
     Else
         Global $sA2E = _FindAutoItFile("Aut2Exe\Aut2exe.exe")
-        If $sA2E = "" Then _Fail("Weder AutoIt3Wrapper (SciTE4AutoIt3) noch Aut2exe.exe gefunden.")
-        _Warn("AutoIt3Wrapper nicht gefunden – kompiliere mit Aut2exe OHNE Versionsressourcen (Dateieigenschaften unvollständig). Für das offizielle Release SciTE4AutoIt3 installieren.")
+        If $sA2E = "" Then _Fail("Neither AutoIt3Wrapper (SciTE4AutoIt3) nor Aut2exe.exe found.")
+        _Warn("AutoIt3Wrapper not found – compiling with Aut2exe WITHOUT version resources (file properties incomplete). Install SciTE4AutoIt3 for the official release.")
         RunWait('"' & $sA2E & '" /in "' & $SRC & '" /out "' & $g_sExe & '" /icon "' & @ScriptDir & '\resources\' & $APP & '.ico" /x86 /nopack', @ScriptDir, @SW_HIDE)
     EndIf
-    If Not FileExists($g_sExe) Then _Fail("Kompilieren fehlgeschlagen – " & $g_sExe & " fehlt.")
+    If Not FileExists($g_sExe) Then _Fail("Compiling failed – " & $g_sExe & " is missing.")
     _Out("   " & $g_sExe & " (" & Round(FileGetSize($g_sExe) / 1024) & " KB, Version " & FileGetVersion($g_sExe) & ")")
 Else
-    If Not FileExists($g_sExe) Then _Fail("/nocompile: " & $g_sExe & " fehlt.")
-    _Out("   Verwende vorhandene EXE: " & $g_sExe)
+    If Not FileExists($g_sExe) Then _Fail("/nocompile: " & $g_sExe & " is missing.")
+    _Out("   Using existing EXE: " & $g_sExe)
 EndIf
 
 ; --- 4. sign ------------------------------------------------------------------------------------
-_Head("4. Signieren")
+_Head("4. Sign")
 If $g_bNoSign Then
-    _Warn("/nosign – die EXE wird nicht signiert (nur für Testpakete).")
+    _Warn("/nosign – the EXE is not signed (test packages only).")
 ElseIf _IsSigned($g_sExe) Then
-    _Out("   EXE ist bereits signiert (z. B. durch #AutoIt3Wrapper_Run_After).")
+    _Out("   EXE is already signed (e.g. by #AutoIt3Wrapper_Run_After).")
 Else
     If $g_sSign = "" Then $g_sSign = EnvGet("CCNSC_SIGN")
     If $g_sSign = "" Then $g_sSign = IniRead(@ScriptDir & "\_release.local.ini", "Release", "Sign", "")
     If $g_sSign <> "" Then
         _Out("   " & StringReplace($g_sSign, "%1", '"' & $g_sExe & '"'))
         Global $iSig = RunWait(StringReplace($g_sSign, "%1", '"' & $g_sExe & '"'), @ScriptDir)
-        If $iSig <> 0 Then _Fail("Signierbefehl endete mit Code " & $iSig)
+        If $iSig <> 0 Then _Fail("Signing command ended with code " & $iSig)
     ElseIf Not _IsSigned($g_sExe) Then
         ; no command configured: pause so that the EXE can be signed manually before it is packed
         Global $iAns = MsgBox(BitOR($MB_OKCANCEL, $MB_ICONINFORMATION, $MB_TOPMOST), $APP & " – Release", _
-                "Bitte jetzt die EXE signieren:" & @CRLF & @CRLF & $g_sExe & @CRLF & @CRLF & _
-                "Danach auf OK klicken – erst dann werden ZIP und Prüfsummen erstellt." & @CRLF & _
-                "Abbrechen = Release abbrechen." & @CRLF & @CRLF & _
-                "(Automatisch: /sign=""<Befehl mit %1>"", Umgebungsvariable CCNSC_SIGN oder" & @CRLF & _
-                "_release.local.ini mit [Release] Sign=<Befehl mit %1>)")
-        If $iAns <> $IDOK Then _Fail("Abgebrochen – EXE nicht signiert.")
+                "Please sign the EXE now:" & @CRLF & @CRLF & $g_sExe & @CRLF & @CRLF & _
+                "Then click OK – only then are the ZIP and checksums created." & @CRLF & _
+                "Cancel = abort the release." & @CRLF & @CRLF & _
+                "(Automatic: /sign=""<command with %1>"", environment variable CCNSC_SIGN or" & @CRLF & _
+                "_release.local.ini with [Release] Sign=<command with %1>)")
+        If $iAns <> $IDOK Then _Fail("Canceled – EXE not signed.")
     EndIf
-    If Not _IsSigned($g_sExe) Then _Fail("Die EXE trägt keine Authenticode-Signatur: " & $g_sExe & @CRLF & "   (Testpaket ohne Signatur: /nosign)")
-    _Out("   signiert: " & $g_sExe)
+    If Not _IsSigned($g_sExe) Then _Fail("The EXE has no Authenticode signature: " & $g_sExe & @CRLF & "   (test package without signature: /nosign)")
+    _Out("   signed: " & $g_sExe)
 EndIf
 
 ; --- 5. assemble -------------------------------------------------------------------------------
-_Head("5. Dateien zusammenstellen")
+_Head("5. Assemble files")
 DirRemove($g_sStage, 1)
 Global $g_sBase = $g_sStage & "\base\" & $APP
 _Copy($g_sExe, $g_sBase & "\" & $APP & ".exe")
@@ -150,7 +149,7 @@ For $f In $aRootFiles
 Next
 ; README.md (English, default on GitHub) and README.<lang>.md for every further language
 Global $aReadme = _FileListToArray(@ScriptDir, "README*.md", $FLTA_FILES)
-If Not IsArray($aReadme) Then _Fail("README.md fehlt")
+If Not IsArray($aReadme) Then _Fail("README.md is missing")
 For $i = 1 To $aReadme[0]
     _Copy(@ScriptDir & "\" & $aReadme[$i], $g_sBase & "\" & $aReadme[$i])
 Next
@@ -161,25 +160,25 @@ _Copy(@ScriptDir & "\tools\diskspd\README.txt", $g_sBase & "\tools\diskspd\READM
 ; Languages are embedded. The .lng files are only included as templates (the sub folder "templates" is not loaded),
 ; so that outdated copies do not override future corrections of the embedded texts.
 Global $aLng = _FileListToArray(@ScriptDir & "\lang", "*.lng", $FLTA_FILES)
-If Not IsArray($aLng) Then _Fail("Keine Sprachdateien in lang\")
+If Not IsArray($aLng) Then _Fail("No language files in lang\")
 For $i = 1 To $aLng[0]
     _Copy(@ScriptDir & "\lang\" & $aLng[$i], $g_sBase & "\lang\templates\" & $aLng[$i])
 Next
 _WriteText($g_sBase & "\lang\README.txt", _LangReadme())
-_Out("   Programmpaket: " & _CountFiles($g_sBase) & " Dateien")
+_Out("   Program package: " & _CountFiles($g_sBase) & " files")
 
 ; --- 6. pack -------------------------------------------------------------------------------------
 If $g_bZip Then
-    _Head("6. ZIP-Archiv erstellen")
+    _Head("6. Create ZIP archive")
     Global $sZip1 = $g_sOut & "\" & $APP & "_" & $g_sVer & ".zip"
     _Zip($g_sStage & "\base", $APP, $sZip1)
     _WriteChecksums()
     DirRemove($g_sStage, 1)
 Else
-    _Out("   /nozip – zusammengestellte Dateien liegen in " & $g_sStage)
+    _Out("   /nozip – assembled files are in " & $g_sStage)
 EndIf
 
-_Head("Fertig" & ($g_iWarn ? " – " & $g_iWarn & " Warnung(en), bitte prüfen" : ""))
+_Head("Done" & ($g_iWarn ? " – " & $g_iWarn & " warning(s), please check" : ""))
 Global $aList = _FileListToArray($g_sOut, "*", $FLTA_FILES)
 If IsArray($aList) Then
     For $i = 1 To $aList[0]
@@ -224,7 +223,7 @@ Func _Zip($sParent, $sFolder, $sZip)
         RunWait('powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Compress-Archive -Path ''' & $sParent & "\" & $sFolder & _
                 ''' -DestinationPath ''' & $sZip & ''' -CompressionLevel Optimal -Force"', $sParent, @SW_HIDE)
     EndIf
-    If Not FileExists($sZip) Then _Fail("ZIP konnte nicht erstellt werden: " & $sZip & @CRLF & "   (benötigt 7-Zip, tar.exe ab Windows 10 1803 oder PowerShell 5)")
+    If Not FileExists($sZip) Then _Fail("ZIP could not be created: " & $sZip & @CRLF & "   (requires 7-Zip, tar.exe from Windows 10 1803 or PowerShell 5)")
     _Out("   " & StringRegExpReplace($sZip, '^.*\\', '') & "  (" & Round(FileGetSize($sZip) / 1024) & " KB)")
 EndFunc   ;==>_Zip
 
@@ -237,7 +236,7 @@ Func _WriteChecksums()
         If $aF[$i] = "SHA256SUMS.txt" Then ContinueLoop
         Local $h = _Crypt_HashFile($g_sOut & "\" & $aF[$i], $CALG_SHA_256)
         If @error Then
-            _Warn("SHA-256 für " & $aF[$i] & " konnte nicht berechnet werden.")
+            _Warn("SHA-256 of " & $aF[$i] & " could not be calculated.")
             ContinueLoop
         EndIf
         $s &= StringLower(StringTrimLeft($h, 2)) & " *" & $aF[$i] & @LF
@@ -275,7 +274,7 @@ Func _ParseArgs()
             Case "out"
                 $g_sOutRoot = StringRegExpReplace($sVal, '\\+$', '')
             Case Else
-                _Fail("Unbekannte Option: " & $CmdLine[$i])
+                _Fail("Unknown option: " & $CmdLine[$i])
         EndSwitch
     Next
 EndFunc   ;==>_ParseArgs
@@ -344,12 +343,12 @@ Func _RunCapture($sCmd)
 EndFunc   ;==>_RunCapture
 
 Func _Copy($sFrom, $sTo)
-    If Not FileExists($sFrom) Then _Fail("Datei fehlt: " & $sFrom)
-    If Not FileCopy($sFrom, $sTo, $FC_OVERWRITE + $FC_CREATEPATH) Then _Fail("Kopieren fehlgeschlagen: " & $sFrom & " -> " & $sTo)
+    If Not FileExists($sFrom) Then _Fail("File missing: " & $sFrom)
+    If Not FileCopy($sFrom, $sTo, $FC_OVERWRITE + $FC_CREATEPATH) Then _Fail("Copying failed: " & $sFrom & " -> " & $sTo)
 EndFunc   ;==>_Copy
 
 Func _CopyDir($sFrom, $sTo)
-    If Not DirCopy($sFrom, $sTo, $FC_OVERWRITE) Then _Fail("Ordner kopieren fehlgeschlagen: " & $sFrom)
+    If Not DirCopy($sFrom, $sTo, $FC_OVERWRITE) Then _Fail("Copying folder failed: " & $sFrom)
 EndFunc   ;==>_CopyDir
 
 Func _CountFiles($sDir)
@@ -367,7 +366,7 @@ EndFunc   ;==>_ReadText
 
 Func _WriteText($sFile, $sText)
     Local $h = FileOpen($sFile, $FO_OVERWRITE + $FO_CREATEPATH + $FO_UTF8)
-    If $h = -1 Then _Fail("Datei kann nicht geschrieben werden: " & $sFile)
+    If $h = -1 Then _Fail("Cannot write file: " & $sFile)
     FileWrite($h, StringRegExpReplace($sText, '\r?\n', @CRLF))
     FileClose($h)
 EndFunc   ;==>_WriteText
@@ -405,11 +404,11 @@ EndFunc   ;==>_Out
 
 Func _Warn($s)
     $g_iWarn += 1
-    ConsoleWrite("   WARNUNG: " & $s & @CRLF)
+    ConsoleWrite("   WARNING: " & $s & @CRLF)
 EndFunc   ;==>_Warn
 
 Func _Fail($s)
-    ConsoleWriteError(@CRLF & "FEHLER: " & $s & @CRLF)
+    ConsoleWriteError(@CRLF & "ERROR: " & $s & @CRLF)
     Exit 1
 EndFunc   ;==>_Fail
 
